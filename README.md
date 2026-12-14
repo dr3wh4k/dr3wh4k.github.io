@@ -1,67 +1,13 @@
-# dr3wh4k.github.io
+# Cuaderno de sistemas
 
-> Portfolio personal de ciberseguridad — [dr3wh4k.github.io](https://dr3wh4k.github.io)
+Blog personal de Andreu Sánchez Ferre sobre Linux, redes, ciberseguridad y desarrollo. Publicado en [dr3wh4k.github.io](https://dr3wh4k.github.io/).
 
-```
-██████╗ ██████╗ ██████╗ ██╗    ██╗██╗  ██╗ ██╗  ██╗██╗  ██╗
-██╔══██╗██╔══██╗╚════██╗██║    ██║██║  ██║ ██║  ██║██║ ██╔╝
-██║  ██║██████╔╝ █████╔╝██║ █╗ ██║███████║ ███████║█████╔╝ 
-██║  ██║██╔══██╗ ╚═══██╗██║███╗██║██╔══██║ ╚════██║██╔═██╗ 
-██████╔╝██║  ██║██████╔╝╚███╔███╔╝██║  ██║      ██║██║  ██╗
-╚═════╝ ╚═╝  ╚═╝╚═════╝  ╚══╝╚══╝ ╚═╝  ╚═╝      ╚═╝╚═╝  ╚═╝
-```
+## Publicar una entrada
 
----
+1. Añade la entrada a `blog/posts.json`. Usa un identificador de URL único, una fecha de publicación y uno o más apartados.
+2. Ejecuta `python3 tools/build_blog.py` desde la raíz para generar las páginas y el [RSS](https://dr3wh4k.github.io/blog/feed.xml).
+3. Versiona el JSON y las páginas generadas. GitHub Pages publica los cambios de `main`.
 
-## 📡 Sobre este repositorio
+Para una vista previa local, ejecuta `python3 -m http.server 8000` desde la raíz y abre `http://localhost:8000/`.
 
-Este repositorio contiene el código fuente de mi portfolio personal, construido con HTML, CSS y JavaScript puro. 
-
-## 🛠️ Tecnologías
-
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-181717?style=flat-square&logo=github&logoColor=white)
-
-## 🔐 Contenido
-
-- **About** — Presentación y motivaciones
-- **Skills** — Habilidades en ciberseguridad (Pentesting, OSINT, CTF, Scripting, Web Security, Criptografía)
-- **Projects** — CTF writeups, herramientas y laboratorio personal
-- **Contact** — Formulario y redes
-
-## Blog
-
-El [Cuaderno de sistemas](https://dr3wh4k.github.io/blog/) reúne notas de laboratorio, proyectos y CTF. Para publicar una entrada, añade sus datos y secciones a `blog/posts.json` y ejecuta `python3 tools/build_blog.py` desde la raíz. Versiona el JSON y las páginas generadas. El generador también actualiza el índice y el RSS.
-
-## 🚀 Despliegue
-
-El sitio se despliega automáticamente en cada push a la rama `main` mediante GitHub Pages.
-
-```
-https://dr3wh4k.github.io
-```
-
-## 📂 Estructura
-
-```
-dr3wh4k.github.io/
-├── index.html       # Portfolio
-├── blog/            # Entradas, estilos e índice del blog
-└── tools/build_blog.py
-```
-
-## ⚙️ Uso local
-
-No requiere instalación. Clona el repositorio y abre `index.html` en tu navegador:
-
-```bash
-git clone https://github.com/dr3wh4k/dr3wh4k.github.io.git
-cd dr3wh4k.github.io
-# Abre index.html en tu navegador
-```
-
----
-
-> *"The quieter you become, the more you are able to hear."* — Kali Linux
+La portada del blog está en la raíz. Los enlaces a las entradas y al RSS conservan el prefijo `/blog/`.
