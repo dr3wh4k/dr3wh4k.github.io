@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d18">
+  <title>Poner a prueba un RAID antes de necesitarlo · Cuaderno de sistemas</title>
+  <meta name="description" content="Un RAID 1 puede seguir atendiendo peticiones con un disco menos. La prueba consiste en enterarse del fallo, comprobar la reconstrucción y verificar que vuelve a estar sano.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Poner a prueba un RAID antes de necesitarlo">
+  <meta property="og:description" content="Un RAID 1 puede seguir atendiendo peticiones con un disco menos. La prueba consiste en enterarse del fallo, comprobar la reconstrucción y verificar que vuelve a estar sano.">
+  <meta property="og:url" content="https://dr3wh4k.github.io/blog/poner-a-prueba-un-raid/">
+  <meta property="og:site_name" content="Cuaderno de sistemas">
+  <link rel="canonical" href="https://dr3wh4k.github.io/blog/poner-a-prueba-un-raid/">
+  <link rel="icon" href="/favicon.png">
+  <link rel="alternate" type="application/rss+xml" title="Cuaderno de sistemas" href="/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+  
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="/blog/"><span class="mark" aria-hidden="true">D3</span> dr3wh4k / blog</a>
+      <nav aria-label="Navegación del blog"><a href="/blog/">Publicaciones</a>
+<a href="/blog/sobre-mi/">Sobre mí</a>
+<a href="/">Portfolio</a>
+<a href="/blog/feed.xml">RSS</a></nav>
+    </div>
+  </header>
+  <main id="contenido" class="wrap">
+    <article class="reading">
+      <a class="back" href="/blog/">Todas las publicaciones</a>
+      <header>
+        <div class="meta"><time datetime="2026-12-14">14 dic 2026</time><span class="category">Sistemas</span></div>
+        <h1 class="page-title">Poner a prueba un RAID antes de necesitarlo</h1>
+        <p class="lead">Un RAID 1 puede seguir atendiendo peticiones con un disco menos. La prueba consiste en enterarse del fallo, comprobar la reconstrucción y verificar que vuelve a estar sano.</p>
+      </header>
+      <div class="prose"><h2>Una prueba con principio y fin</h2><p>En un laboratorio de Debian preparé un espejo con dos miembros activos y un disco de reserva. Antes de simular un fallo, comprobé que el conjunto estaba sincronizado y tomé una instantánea de la máquina virtual.</p><p>Con un miembro marcado como defectuoso, el comprobador del RAID devolvió código 1 y escribió una alerta en el diario de systemd. Después de reincorporar el disco, esperé a que terminara la reconstrucción: /proc/mdstat volvió a mostrar [UU] y el comprobador devolvió 0.</p><h2>Pasar de revisar a mano a recibir una señal</h2><p>El comprobador lee el estado que publica el kernel y registra la alerta con logger. Un cron de root lo ejecuta cada cinco minutos. Así la prueba deja dos evidencias distintas: el estado del conjunto en el momento de la comprobación y el registro que queda cuando el conjunto vuelve a estar sano.</p><p>También probé la rotación de copias de proyectos. Cuatro ejecuciones con retención de tres dejaron los tres archivos más recientes. Verifiqué el contenido de uno de ellos leyendo su índice. Para una recuperación hay que comprobar por separado que se puede restaurar y volver a abrir el contenido.</p><h2>Qué protege el espejo</h2><p>El RAID 1 replica bloques. Si se borra un archivo, el borrado se replica en ambos miembros. La copia de seguridad cubre otro problema, y su utilidad depende de dónde se guarda, cuánto se conserva y cómo se comprueba la restauración.</p></div>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-content">
+      <span>Andreu Sánchez Ferre</span>
+      <a href="/blog/feed.xml">Suscribirse por RSS</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -31,6 +31,10 @@ Este repositorio contiene el código fuente de mi portfolio personal, construido
 - **Projects** — CTF writeups, herramientas y laboratorio personal
 - **Contact** — Formulario y redes
 
+## Blog
+
+El [Cuaderno de sistemas](https://dr3wh4k.github.io/blog/) reúne notas de laboratorio, proyectos y CTF. Para publicar una entrada, añade sus datos y secciones a `blog/posts.json` y ejecuta `python3 tools/build_blog.py` desde la raíz. Versiona el JSON y las páginas generadas. El generador también actualiza el índice y el RSS.
+
 ## 🚀 Despliegue
 
 El sitio se despliega automáticamente en cada push a la rama `main` mediante GitHub Pages.
@@ -43,7 +47,9 @@ https://dr3wh4k.github.io
 
 ```
 dr3wh4k.github.io/
-└── index.html       # Página principal (todo en un solo archivo)
+├── index.html       # Portfolio
+├── blog/            # Entradas, estilos e índice del blog
+└── tools/build_blog.py
 ```
 
 ## ⚙️ Uso local

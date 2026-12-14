@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Cuaderno de sistemas</title>
+    <link>https://dr3wh4k.github.io/blog/</link>
+    <description>Notas de laboratorio sobre Linux, redes, ciberseguridad y desarrollo.</description>
+    <language>es</language>
+    <atom:link href="https://dr3wh4k.github.io/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Poner a prueba un RAID antes de necesitarlo</title>
+      <link>https://dr3wh4k.github.io/blog/poner-a-prueba-un-raid/</link>
+      <guid>https://dr3wh4k.github.io/blog/poner-a-prueba-un-raid/</guid>
+      <description>Un RAID 1 puede seguir atendiendo peticiones con un disco menos. La prueba consiste en enterarse del fallo, comprobar la reconstrucción y verificar que vuelve a estar sano.</description>
+      <category>Sistemas</category>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Cómo leer un informe de exposición</title>
+      <link>https://dr3wh4k.github.io/blog/leer-un-informe-de-exposicion/</link>
+      <guid>https://dr3wh4k.github.io/blog/leer-un-informe-de-exposicion/</guid>
+      <description>Qué aprendí al separar hallazgos, cobertura y confianza en OSINT Exposure Score.</description>
+      <category>OSINT</category>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Lo que un hash no te dice</title>
+      <link>https://dr3wh4k.github.io/blog/lo-que-un-hash-no-te-dice/</link>
+      <guid>https://dr3wh4k.github.io/blog/lo-que-un-hash-no-te-dice/</guid>
+      <description>Notas de Hash Toolkit sobre las pistas que ofrece el formato de un hash y por qué las contraseñas requieren un tratamiento propio.</description>
+      <category>Desarrollo</category>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>De un CTF a una nota defensiva</title>
+      <link>https://dr3wh4k.github.io/blog/de-un-ctf-a-una-nota-defensiva/</link>
+      <guid>https://dr3wh4k.github.io/blog/de-un-ctf-a-una-nota-defensiva/</guid>
+      <description>Cómo convertir una práctica de laboratorio en preguntas que sirvan para revisar una aplicación propia.</description>
+      <category>CTF</category>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

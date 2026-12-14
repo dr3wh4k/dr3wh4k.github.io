@@ -1,0 +1,112 @@
+[
+  {
+    "slug": "poner-a-prueba-un-raid",
+    "title": "Poner a prueba un RAID antes de necesitarlo",
+    "date": "2026-12-14",
+    "category": "Sistemas",
+    "description": "Un RAID 1 puede seguir atendiendo peticiones con un disco menos. La prueba consiste en enterarse del fallo, comprobar la reconstrucción y verificar que vuelve a estar sano.",
+    "sections": [
+      {
+        "heading": "Una prueba con principio y fin",
+        "paragraphs": [
+          "En un laboratorio de Debian preparé un espejo con dos miembros activos y un disco de reserva. Antes de simular un fallo, comprobé que el conjunto estaba sincronizado y tomé una instantánea de la máquina virtual.",
+          "Con un miembro marcado como defectuoso, el comprobador del RAID devolvió código 1 y escribió una alerta en el diario de systemd. Después de reincorporar el disco, esperé a que terminara la reconstrucción: /proc/mdstat volvió a mostrar [UU] y el comprobador devolvió 0."
+        ]
+      },
+      {
+        "heading": "Pasar de revisar a mano a recibir una señal",
+        "paragraphs": [
+          "El comprobador lee el estado que publica el kernel y registra la alerta con logger. Un cron de root lo ejecuta cada cinco minutos. Así la prueba deja dos evidencias distintas: el estado del conjunto en el momento de la comprobación y el registro que queda cuando el conjunto vuelve a estar sano.",
+          "También probé la rotación de copias de proyectos. Cuatro ejecuciones con retención de tres dejaron los tres archivos más recientes. Verifiqué el contenido de uno de ellos leyendo su índice. Para una recuperación hay que comprobar por separado que se puede restaurar y volver a abrir el contenido."
+        ]
+      },
+      {
+        "heading": "Qué protege el espejo",
+        "paragraphs": [
+          "El RAID 1 replica bloques. Si se borra un archivo, el borrado se replica en ambos miembros. La copia de seguridad cubre otro problema, y su utilidad depende de dónde se guarda, cuánto se conserva y cómo se comprueba la restauración."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "leer-un-informe-de-exposicion",
+    "title": "Cómo leer un informe de exposición",
+    "date": "2026-12-14",
+    "category": "OSINT",
+    "description": "Qué aprendí al separar hallazgos, cobertura y confianza en OSINT Exposure Score.",
+    "sections": [
+      {
+        "heading": "Un número necesita contexto",
+        "paragraphs": [
+          "OSINT Exposure Score es un proyecto en Python para revisiones autorizadas de exposición pública. Su informe distingue la exposición observada, la cobertura de las fuentes consultadas y la confianza de los hallazgos. Si falta cobertura, la ausencia de resultados aporta menos información.",
+          "La demo del repositorio usa datos simulados y devuelve 73/100 con 12 hallazgos únicos. El número sirve para ordenar una revisión. Para entenderlo, conviene abrir el informe y ver qué evidencias contribuyeron, cuántas fuentes respondieron y qué casos necesitan verificación."
+        ]
+      },
+      {
+        "heading": "La evidencia detrás de cada hallazgo",
+        "paragraphs": [
+          "Dos fuentes pueden informar del mismo evento. Conservar ambas referencias ayuda a revisar la procedencia. Agruparlas en un único hallazgo evita que un solo evento sume dos veces.",
+          "En el caso de estudio del proyecto, una coincidencia de GitHub se descarta después de validarla y queda documentada una fuente sin cobertura. Esas dos decisiones explican mejor el informe que el número final por sí solo."
+        ]
+      }
+    ],
+    "sources": [
+      {"label": "OSINT Exposure Score en GitHub", "url": "https://github.com/dr3wh4k/OSINT-Exposure-Score"},
+      {"label": "Caso de estudio con datos simulados", "url": "https://github.com/dr3wh4k/OSINT-Exposure-Score/blob/main/docs/caso-de-estudio.md"}
+    ]
+  },
+  {
+    "slug": "lo-que-un-hash-no-te-dice",
+    "title": "Lo que un hash no te dice",
+    "date": "2026-12-14",
+    "category": "Desarrollo",
+    "description": "Notas de Hash Toolkit sobre las pistas que ofrece el formato de un hash y por qué las contraseñas requieren un tratamiento propio.",
+    "sections": [
+      {
+        "heading": "El formato es una pista",
+        "paragraphs": [
+          "Hash Toolkit nació como un ejercicio en Python para entender mejor las funciones hash. Una cadena hexadecimal de longitud fija da pistas, pero varios algoritmos pueden producir salidas del mismo tamaño. Para identificar un formato con seguridad hacen falta metadatos o contexto del sistema que lo creó.",
+          "En una herramienta de línea de comandos, conviene mostrar candidatos y explicar qué evidencia los respalda. Es mucho más fácil revisar el resultado si la herramienta distingue lo que sabe de lo que ha inferido."
+        ]
+      },
+      {
+        "heading": "El caso de las contraseñas",
+        "paragraphs": [
+          "Un hash de archivo ayuda a comprobar si el contenido ha cambiado. Al guardar contraseñas, interesa que cada intento de verificación tenga un coste. Las funciones de derivación diseñadas para contraseñas permiten ajustar ese coste.",
+          "Una sal independiente hace que la misma contraseña produzca valores distintos en cuentas distintas. La función elegida, sus parámetros y la sal forman parte del formato que el sistema necesita guardar para poder verificar la contraseña en el futuro."
+        ]
+      }
+    ],
+    "sources": [
+      {"label": "Presentación del proyecto en LinkedIn", "url": "https://www.linkedin.com/in/andreusanchezferre/"},
+      {"label": "Guía de almacenamiento de contraseñas de OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"}
+    ]
+  },
+  {
+    "slug": "de-un-ctf-a-una-nota-defensiva",
+    "title": "De un CTF a una nota defensiva",
+    "date": "2026-12-14",
+    "category": "CTF",
+    "description": "Cómo convertir una práctica de laboratorio en preguntas que sirvan para revisar una aplicación propia.",
+    "sections": [
+      {
+        "heading": "Volver al reto con otras preguntas",
+        "paragraphs": [
+          "Después de completar un reto en TryHackMe, vuelvo a las notas para identificar qué decisión de diseño permitió el problema. En un ejercicio como Pickle Rick me interesó especialmente la diferencia entre lo que una aplicación muestra en pantalla y los datos que ya ha enviado al navegador.",
+          "Para revisar una aplicación propia, esa diferencia se traduce en preguntas concretas: ¿se enviaron datos que el usuario no necesitaba recibir? ¿Quién puede usar las funciones administrativas? ¿Qué registra el sistema cuando se intenta una acción sin permisos?"
+        ]
+      },
+      {
+        "heading": "Dejar una prueba que se pueda repetir",
+        "paragraphs": [
+          "Una nota útil conserva el contexto del laboratorio, una observación reproducible y una forma de comprobar que la corrección funciona. Si el problema es de permisos, una prueba debe cubrir al menos el acceso autorizado y la respuesta a una solicitud de una cuenta sin acceso.",
+          "El objetivo es que alguien pueda releer la nota tiempo después y entender qué revisar en su propio proyecto."
+        ]
+      }
+    ],
+    "sources": [
+      {"label": "Perfil en TryHackMe", "url": "https://tryhackme.com/p/dr3wh4k"},
+      {"label": "Publicaciones en LinkedIn", "url": "https://www.linkedin.com/in/andreusanchezferre/"}
+    ]
+  }
+]
