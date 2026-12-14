@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d18">
+  <title>Blog · Cuaderno de sistemas</title>
+  <meta name="description" content="Notas de laboratorio sobre Linux, redes, ciberseguridad y desarrollo.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blog">
+  <meta property="og:description" content="Notas de laboratorio sobre Linux, redes, ciberseguridad y desarrollo.">
+  <meta property="og:url" content="https://dr3wh4k.github.io/blog/">
+  <meta property="og:site_name" content="Cuaderno de sistemas">
+  <link rel="canonical" href="https://dr3wh4k.github.io/blog/">
+  <link rel="icon" href="/favicon.png">
+  <link rel="alternate" type="application/rss+xml" title="Cuaderno de sistemas" href="/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <script src="/blog/blog.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="/blog/"><span class="mark" aria-hidden="true">D3</span> dr3wh4k / blog</a>
+      <nav aria-label="Navegación del blog"><a href="/blog/" aria-current="page">Publicaciones</a>
+<a href="/blog/sobre-mi/">Sobre mí</a>
+<a href="/">Portfolio</a>
+<a href="/blog/feed.xml">RSS</a></nav>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="hero">
+      <div class="wrap hero-content">
+        <h1>Cuaderno de sistemas</h1>
+        <p>Notas de laboratorio sobre Linux, redes, ciberseguridad y desarrollo.</p>
+      </div>
+    </section>
+    <div class="wrap index-layout">
+      <section aria-labelledby="publicaciones">
+        <h2 class="section-heading" id="publicaciones">Publicaciones</h2>
+        <div class="filters" hidden>
+          <label for="buscar" class="sr-only">Buscar publicaciones</label>
+          <input id="buscar" class="search" type="search" placeholder="Buscar publicaciones">
+          <div class="chips" role="group" aria-label="Filtrar por tema"><button type="button" data-category="" aria-pressed="true">Todas</button><button type="button" data-category="Sistemas" aria-pressed="false">Sistemas</button><button type="button" data-category="OSINT" aria-pressed="false">OSINT</button><button type="button" data-category="Desarrollo" aria-pressed="false">Desarrollo</button><button type="button" data-category="CTF" aria-pressed="false">CTF</button></div>
+          <p class="sr-only" id="search-status" aria-live="polite"></p>
+        </div>
+        <ul class="feed"><li class="post-card" data-category="Sistemas">
+      <a href="/blog/poner-a-prueba-un-raid/">
+        <div class="meta"><time datetime="2026-12-14">14 dic 2026</time><span class="category">Sistemas</span></div>
+        <h3>Poner a prueba un RAID antes de necesitarlo</h3>
+        <p class="summary">Un RAID 1 puede seguir atendiendo peticiones con un disco menos. La prueba consiste en enterarse del fallo, comprobar la reconstrucción y verificar que vuelve a estar sano.</p>
+      </a>
+    </li>
+<li class="post-card" data-category="OSINT">
+      <a href="/blog/leer-un-informe-de-exposicion/">
+        <div class="meta"><time datetime="2026-12-14">14 dic 2026</time><span class="category">OSINT</span></div>
+        <h3>Cómo leer un informe de exposición</h3>
+        <p class="summary">Qué aprendí al separar hallazgos, cobertura y confianza en OSINT Exposure Score.</p>
+      </a>
+    </li>
+<li class="post-card" data-category="Desarrollo">
+      <a href="/blog/lo-que-un-hash-no-te-dice/">
+        <div class="meta"><time datetime="2026-12-14">14 dic 2026</time><span class="category">Desarrollo</span></div>
+        <h3>Lo que un hash no te dice</h3>
+        <p class="summary">Notas de Hash Toolkit sobre las pistas que ofrece el formato de un hash y por qué las contraseñas requieren un tratamiento propio.</p>
+      </a>
+    </li>
+<li class="post-card" data-category="CTF">
+      <a href="/blog/de-un-ctf-a-una-nota-defensiva/">
+        <div class="meta"><time datetime="2026-12-14">14 dic 2026</time><span class="category">CTF</span></div>
+        <h3>De un CTF a una nota defensiva</h3>
+        <p class="summary">Cómo convertir una práctica de laboratorio en preguntas que sirvan para revisar una aplicación propia.</p>
+      </a>
+    </li></ul>
+        <p id="no-posts" hidden>No hay publicaciones que coincidan con la búsqueda.</p>
+      </section>
+      <aside class="author" aria-labelledby="autor">
+        <div class="identity"><span class="mark" aria-hidden="true">D3</span><h2 id="autor">Andreu Sánchez Ferre</h2></div>
+        <p>Estudiante de ASIX en el CIPFP Batoi. Documento lo que aprendo al montar laboratorios, escribir herramientas y resolver retos.</p>
+        <div class="author-links"><a href="https://github.com/dr3wh4k">GitHub</a><a href="https://www.linkedin.com/in/andreusanchezferre/">LinkedIn</a><a href="https://tryhackme.com/p/dr3wh4k">TryHackMe</a></div>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-content">
+      <span>Andreu Sánchez Ferre</span>
+      <a href="/blog/feed.xml">Suscribirse por RSS</a>
+    </div>
+  </footer>
+</body>
+</html>
