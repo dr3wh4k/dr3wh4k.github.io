@@ -22,8 +22,7 @@ MONTHS = "ene feb mar abr may jun jul ago sept oct nov dic".split()
 
 
 def shell(title, description, path, main, *, active="", article=False, script=False):
-    links = [(BASE, "Publicaciones"), (BASE + "sobre-mi/", "Sobre mí"), ("/", "Portfolio"),
-             (BASE + "feed.xml", "RSS")]
+    links = [("/", "posts"), (BASE + "sobre-mi/", "sobre mí"), (BASE + "feed.xml", "rss")]
     nav_items = []
     for url, label in links:
         current = ' aria-current="page"' if label == active else ""
@@ -36,7 +35,7 @@ def shell(title, description, path, main, *, active="", article=False, script=Fa
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100d18">
+  <meta name="theme-color" content="#0a0a0a">
   <title>{escape(title)} · {NAME}</title>
   <meta name="description" content="{escape(description)}">
   <meta property="og:type" content="{kind}">
@@ -49,7 +48,7 @@ def shell(title, description, path, main, *, active="", article=False, script=Fa
   <link rel="alternate" type="application/rss+xml" title="{NAME}" href="/blog/feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/blog/blog.css">
   {scripts}
 </head>
@@ -57,7 +56,7 @@ def shell(title, description, path, main, *, active="", article=False, script=Fa
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap header-content">
-      <a class="brand" href="/blog/"><span class="mark" aria-hidden="true">D3</span> dr3wh4k / blog</a>
+      <a class="brand" href="/"><img class="avatar" src="/favicon.png" alt="" width="32" height="32">dr3wh4k.github.io</a>
       <nav aria-label="Navegación del blog">{nav}</nav>
     </div>
   </header>
@@ -97,37 +96,34 @@ def home(posts):
     cards = "\n".join(f"""<li class="post-card" data-category="{escape(post["category"])}">
       <a href="{post_url(post)}">
         {metadata(post)}
-        <h3>{escape(post["title"])}</h3>
+        <h2>{escape(post["title"])}</h2>
         <p class="summary">{escape(post["description"])}</p>
       </a>
     </li>""" for post in posts)
-    main = f"""<main id="contenido">
-    <section class="hero">
-      <div class="wrap hero-content">
-        <h1>{NAME}</h1>
-        <p>{DESCRIPTION}</p>
-      </div>
+    main = f"""<main id="contenido" class="wrap index-layout">
+    <section aria-labelledby="publicaciones">
+      <h1 class="sr-only" id="publicaciones">{NAME}</h1>
+      <ul class="feed">{cards}</ul>
+      <p id="no-posts" hidden>No hay publicaciones que coincidan con la búsqueda.</p>
     </section>
-    <div class="wrap index-layout">
-      <section aria-labelledby="publicaciones">
-        <h2 class="section-heading" id="publicaciones">Publicaciones</h2>
-        <div class="filters" hidden>
-          <label for="buscar" class="sr-only">Buscar publicaciones</label>
-          <input id="buscar" class="search" type="search" placeholder="Buscar publicaciones">
-          <div class="chips" role="group" aria-label="Filtrar por tema">{controls}</div>
-          <p class="sr-only" id="search-status" aria-live="polite"></p>
+    <aside class="sidebar" aria-label="Autor y búsqueda">
+      <section class="author panel" aria-labelledby="autor">
+        <div class="identity">
+          <img class="avatar" src="/favicon.png" alt="" width="46" height="46">
+          <h2 id="autor">{AUTHOR}</h2>
         </div>
-        <ul class="feed">{cards}</ul>
-        <p id="no-posts" hidden>No hay publicaciones que coincidan con la búsqueda.</p>
-      </section>
-      <aside class="author" aria-labelledby="autor">
-        <div class="identity"><span class="mark" aria-hidden="true">D3</span><h2 id="autor">{AUTHOR}</h2></div>
-        <p>Estudiante de ASIX en el CIPFP Batoi. Documento lo que aprendo al montar laboratorios, escribir herramientas y resolver retos.</p>
+        <p>Estudiante de ASIX en el CIPFP Batoi. Escribo sobre Linux, redes, ciberseguridad y proyectos en Python.</p>
         {social_links()}
-      </aside>
-    </div>
+      </section>
+      <section class="filters panel" aria-label="Buscar y filtrar publicaciones" hidden>
+        <label for="buscar" class="sr-only">Buscar publicaciones</label>
+        <input id="buscar" class="search" type="search" placeholder="Buscar publicaciones">
+        <div class="chips" role="group" aria-label="Filtrar por tema">{controls}</div>
+        <p class="sr-only" id="search-status" aria-live="polite"></p>
+      </section>
+    </aside>
   </main>"""
-    return shell("Blog", DESCRIPTION, BASE, main, active="Publicaciones", script=True)
+    return shell("Publicaciones", DESCRIPTION, "/", main, active="posts", script=True)
 
 
 def article(post):
@@ -142,7 +138,7 @@ def article(post):
         content += "</ul>"
     main = f"""<main id="contenido" class="wrap">
     <article class="reading">
-      <a class="back" href="/blog/">Todas las publicaciones</a>
+      <a class="back" href="/">Todas las publicaciones</a>
       <header>
         {metadata(post)}
         <h1 class="page-title">{escape(post["title"])}</h1>
@@ -157,24 +153,24 @@ def article(post):
 def about():
     main = f"""<main id="contenido" class="wrap">
     <article class="reading">
-      <a class="back" href="/blog/">Todas las publicaciones</a>
+      <a class="back" href="/">Todas las publicaciones</a>
       <h1 class="page-title">{AUTHOR}</h1>
       <p class="lead">Soy dr3wh4k, estudiante de Administración de Sistemas Informáticos en Red (ASIX) en el CIPFP Batoi.</p>
       <div class="prose">
         <h2>Sobre el blog</h2>
         <p>Este cuaderno reúne notas de laboratorio sobre Debian, virtualización y redes, junto con artículos sobre mis proyectos en Python y lo que aprendo de los CTF.</p>
-        <p>En el <a href="/">portfolio</a> presento mis proyectos. En GitHub dejo el código y la documentación, y en LinkedIn comparto avances de mi formación.</p>
+        <p>En GitHub publico el código y la documentación de mis proyectos. En LinkedIn comparto avances de mi formación.</p>
         {social_links()}
       </div>
     </article>
   </main>"""
-    return shell("Sobre mí", f"Sobre {AUTHOR} y su blog técnico.", BASE + "sobre-mi/", main, active="Sobre mí")
+    return shell("Sobre mí", f"Sobre {AUTHOR} y su blog técnico.", BASE + "sobre-mi/", main, active="sobre mí")
 
 
 def rss(posts):
     root = ET.Element("rss", {"version": "2.0", "xmlns:atom": "http://www.w3.org/2005/Atom"})
     channel = ET.SubElement(root, "channel")
-    for tag, text in [("title", NAME), ("link", SITE + BASE), ("description", DESCRIPTION), ("language", "es")]:
+    for tag, text in [("title", NAME), ("link", SITE + "/"), ("description", DESCRIPTION), ("language", "es")]:
         ET.SubElement(channel, tag).text = text
     ET.SubElement(channel, "atom:link", {"href": SITE + BASE + "feed.xml", "rel": "self",
                                         "type": "application/rss+xml"})
@@ -202,7 +198,19 @@ def main():
             or any(not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) for slug in slugs)):
         raise ValueError("Cada entrada necesita un identificador de URL único y válido.")
     posts.sort(key=lambda post: date.fromisoformat(post["date"]), reverse=True)
-    write(BLOG / "index.html", home(posts))
+    write(ROOT / "index.html", home(posts))
+    write(BLOG / "index.html", f"""<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0; url=/">
+  <link rel="canonical" href="{SITE}/">
+  <title>{NAME}</title>
+</head>
+<body><p><a href="/">Ir a las publicaciones</a></p></body>
+</html>
+""")
     write(BLOG / "sobre-mi" / "index.html", about())
     for post in posts:
         write(BLOG / post["slug"] / "index.html", article(post))

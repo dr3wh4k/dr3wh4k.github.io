@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Cuaderno de sistemas</title>
-    <link>https://dr3wh4k.github.io/blog/</link>
+    <link>https://dr3wh4k.github.io/</link>
     <description>Notas de laboratorio sobre Linux, redes, ciberseguridad y desarrollo.</description>
     <language>es</language>
     <atom:link href="https://dr3wh4k.github.io/blog/feed.xml" rel="self" type="application/rss+xml" />
