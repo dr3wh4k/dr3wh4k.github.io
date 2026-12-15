@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0a">
-  <title>Cómo leer un informe de exposición · Cuaderno de sistemas</title>
-  <meta name="description" content="Qué aprendí al separar hallazgos, cobertura y confianza en OSINT Exposure Score.">
+  <title>Qué significa un 73/100 en OSINT Exposure Score · Cuaderno de sistemas</title>
+  <meta name="description" content="La demo de mi herramienta devuelve 73/100. Para interpretarlo hay que mirar los hallazgos, las fuentes que respondieron y la evidencia que conserva el informe.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Cómo leer un informe de exposición">
-  <meta property="og:description" content="Qué aprendí al separar hallazgos, cobertura y confianza en OSINT Exposure Score.">
+  <meta property="og:title" content="Qué significa un 73/100 en OSINT Exposure Score">
+  <meta property="og:description" content="La demo de mi herramienta devuelve 73/100. Para interpretarlo hay que mirar los hallazgos, las fuentes que respondieron y la evidencia que conserva el informe.">
   <meta property="og:url" content="https://dr3wh4k.github.io/blog/leer-un-informe-de-exposicion/">
   <meta property="og:site_name" content="Cuaderno de sistemas">
   <link rel="canonical" href="https://dr3wh4k.github.io/blog/leer-un-informe-de-exposicion/">
@@ -18,7 +18,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/blog/blog.css">
-  
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -34,11 +33,11 @@
     <article class="reading">
       <a class="back" href="/">Todas las publicaciones</a>
       <header>
-        <div class="meta"><time datetime="2026-12-14">14 dic 2026</time><span class="category">OSINT</span></div>
-        <h1 class="page-title">Cómo leer un informe de exposición</h1>
-        <p class="lead">Qué aprendí al separar hallazgos, cobertura y confianza en OSINT Exposure Score.</p>
+        <div class="meta"><span class="date-label">Fecha de la actualización</span><time datetime="2026-12-11">11 dic 2026</time><span class="category">OSINT</span></div>
+        <h1 class="page-title">Qué significa un 73/100 en OSINT Exposure Score</h1>
+        <p class="lead">La demo de mi herramienta devuelve 73/100. Para interpretarlo hay que mirar los hallazgos, las fuentes que respondieron y la evidencia que conserva el informe.</p>
       </header>
-      <div class="prose"><h2>Un número necesita contexto</h2><p>OSINT Exposure Score es un proyecto en Python para revisiones autorizadas de exposición pública. Su informe distingue la exposición observada, la cobertura de las fuentes consultadas y la confianza de los hallazgos. Si falta cobertura, la ausencia de resultados aporta menos información.</p><p>La demo del repositorio usa datos simulados y devuelve 73/100 con 12 hallazgos únicos. El número sirve para ordenar una revisión. Para entenderlo, conviene abrir el informe y ver qué evidencias contribuyeron, cuántas fuentes respondieron y qué casos necesitan verificación.</p><h2>La evidencia detrás de cada hallazgo</h2><p>Dos fuentes pueden informar del mismo evento. Conservar ambas referencias ayuda a revisar la procedencia. Agruparlas en un único hallazgo evita que un solo evento sume dos veces.</p><p>En el caso de estudio del proyecto, una coincidencia de GitHub se descarta después de validarla y queda documentada una fuente sin cobertura. Esas dos decisiones explican mejor el informe que el número final por sí solo.</p><h2>Fuentes</h2><ul><li><a href="https://github.com/dr3wh4k/OSINT-Exposure-Score">OSINT Exposure Score en GitHub</a></li><li><a href="https://github.com/dr3wh4k/OSINT-Exposure-Score/blob/main/docs/caso-de-estudio.md">Caso de estudio con datos simulados</a></li></ul></div>
+      <div class="prose"><h2>Abrir el informe antes de interpretar el número</h2><p>La demo de OSINT Exposure Score reúne 12 hallazgos únicos y seis fuentes automatizadas simuladas. El 73/100 resume ese conjunto y sirve para ordenar una revisión. Al abrir el informe puedo ver qué evidencias contribuyeron y qué fuentes tenían cobertura.</p><h2>Contar un incidente una sola vez</h2><p>En la demo, Have I Been Pwned y DeHashed aportan observaciones sobre el mismo incidente. La actualización del 11 de diciembre reúne ambas observaciones en un hallazgo y mantiene sus referencias. Así puedo contrastar la procedencia sin sumar dos veces el mismo evento.</p><p>La cobertura se registra aparte. Si un proveedor queda sin consultar, el informe puede explicar dónde quedó un hueco incluso cuando el resto de las fuentes devuelven un resultado.</p><h2>Referencias</h2><ul><li><a href="https://github.com/dr3wh4k/OSINT-Exposure-Score">Demo y documentación de OSINT Exposure Score</a></li><li><a href="https://github.com/dr3wh4k/OSINT-Exposure-Score/commit/35c8a993854a509cb1cdb9a3eea10bee8aa772b1">Cambio que conserva la evidencia de cada fuente</a></li></ul></div>
     </article>
   </main>
   <footer class="footer">

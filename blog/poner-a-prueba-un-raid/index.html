@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0a">
-  <title>Poner a prueba un RAID antes de necesitarlo · Cuaderno de sistemas</title>
-  <meta name="description" content="Un RAID 1 puede seguir atendiendo peticiones con un disco menos. La prueba consiste en enterarse del fallo, comprobar la reconstrucción y verificar que vuelve a estar sano.">
+  <title>Qué vi en Debian cuando falló un disco del RAID · Cuaderno de sistemas</title>
+  <meta name="description" content="Un espejo de Debian, un disco de reserva y tres lecturas de /proc/mdstat para verificar el fallo y la recuperación.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Poner a prueba un RAID antes de necesitarlo">
-  <meta property="og:description" content="Un RAID 1 puede seguir atendiendo peticiones con un disco menos. La prueba consiste en enterarse del fallo, comprobar la reconstrucción y verificar que vuelve a estar sano.">
+  <meta property="og:title" content="Qué vi en Debian cuando falló un disco del RAID">
+  <meta property="og:description" content="Un espejo de Debian, un disco de reserva y tres lecturas de /proc/mdstat para verificar el fallo y la recuperación.">
   <meta property="og:url" content="https://dr3wh4k.github.io/blog/poner-a-prueba-un-raid/">
   <meta property="og:site_name" content="Cuaderno de sistemas">
   <link rel="canonical" href="https://dr3wh4k.github.io/blog/poner-a-prueba-un-raid/">
@@ -18,7 +18,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/blog/blog.css">
-  
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -34,11 +33,11 @@
     <article class="reading">
       <a class="back" href="/">Todas las publicaciones</a>
       <header>
-        <div class="meta"><time datetime="2026-12-14">14 dic 2026</time><span class="category">Sistemas</span></div>
-        <h1 class="page-title">Poner a prueba un RAID antes de necesitarlo</h1>
-        <p class="lead">Un RAID 1 puede seguir atendiendo peticiones con un disco menos. La prueba consiste en enterarse del fallo, comprobar la reconstrucción y verificar que vuelve a estar sano.</p>
+        <div class="meta"><span class="date-label">Fecha de la práctica</span><time datetime="2026-12-03">3 dic 2026</time><span class="category">Sistemas</span></div>
+        <h1 class="page-title">Qué vi en Debian cuando falló un disco del RAID</h1>
+        <p class="lead">Un espejo de Debian, un disco de reserva y tres lecturas de /proc/mdstat para verificar el fallo y la recuperación.</p>
       </header>
-      <div class="prose"><h2>Una prueba con principio y fin</h2><p>En un laboratorio de Debian preparé un espejo con dos miembros activos y un disco de reserva. Antes de simular un fallo, comprobé que el conjunto estaba sincronizado y tomé una instantánea de la máquina virtual.</p><p>Con un miembro marcado como defectuoso, el comprobador del RAID devolvió código 1 y escribió una alerta en el diario de systemd. Después de reincorporar el disco, esperé a que terminara la reconstrucción: /proc/mdstat volvió a mostrar [UU] y el comprobador devolvió 0.</p><h2>Pasar de revisar a mano a recibir una señal</h2><p>El comprobador lee el estado que publica el kernel y registra la alerta con logger. Un cron de root lo ejecuta cada cinco minutos. Así la prueba deja dos evidencias distintas: el estado del conjunto en el momento de la comprobación y el registro que queda cuando el conjunto vuelve a estar sano.</p><p>También probé la rotación de copias de proyectos. Cuatro ejecuciones con retención de tres dejaron los tres archivos más recientes. Verifiqué el contenido de uno de ellos leyendo su índice. Para una recuperación hay que comprobar por separado que se puede restaurar y volver a abrir el contenido.</p><h2>Qué protege el espejo</h2><p>El RAID 1 replica bloques. Si se borra un archivo, el borrado se replica en ambos miembros. La copia de seguridad cubre otro problema, y su utilidad depende de dónde se guarda, cuánto se conserva y cómo se comprueba la restauración.</p></div>
+      <div class="prose"><h2>El espejo sano antes de tocar nada</h2><p>En la fase 3 de Operación Servidor Blindado monté un RAID 1 con dos miembros activos y un disco de reserva. Guardé la salida de /proc/mdstat después de reiniciar la máquina virtual. Los dos miembros figuraban activos y el espejo mostraba [UU].</p><h2>De [U_] a [UU]</h2><p>Al simular el fallo, la salida pasó a [U_]. En otra lectura del ejercicio, el kernel mostraba el porcentaje de reconstrucción mientras uno de los miembros seguía marcado con un guion bajo. Guardé ambas evidencias para poder distinguir un conjunto degradado de uno que ya se estaba reconstruyendo.</p><p>La última lectura volvió a mostrar [UU]. Comparar las capturas en ese orden permite comprobar la transición completa y deja una referencia para cuando se repita la prueba.</p><h2>Qué queda por verificar</h2><p>La salida de mdstat describe el estado del conjunto. Para comprobar un servicio haría otra prueba desde el cliente, y para demostrar que se puede recuperar un archivo borrado hace falta una copia independiente y una restauración.</p><p class="evidence-note">Evidencias de la fase 3 de Operación Servidor Blindado, 3 de diciembre de 2026.</p></div>
     </article>
   </main>
   <footer class="footer">

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0a">
-  <title>De un CTF a una nota defensiva · Cuaderno de sistemas</title>
-  <meta name="description" content="Cómo convertir una práctica de laboratorio en preguntas que sirvan para revisar una aplicación propia.">
+  <title>Pickle Rick y los datos que la web ya envió · Cuaderno de sistemas</title>
+  <meta name="description" content="Volví a mi primer writeup de TryHackMe para fijarme en qué información cruza el límite entre el servidor y el navegador.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="De un CTF a una nota defensiva">
-  <meta property="og:description" content="Cómo convertir una práctica de laboratorio en preguntas que sirvan para revisar una aplicación propia.">
+  <meta property="og:title" content="Pickle Rick y los datos que la web ya envió">
+  <meta property="og:description" content="Volví a mi primer writeup de TryHackMe para fijarme en qué información cruza el límite entre el servidor y el navegador.">
   <meta property="og:url" content="https://dr3wh4k.github.io/blog/de-un-ctf-a-una-nota-defensiva/">
   <meta property="og:site_name" content="Cuaderno de sistemas">
   <link rel="canonical" href="https://dr3wh4k.github.io/blog/de-un-ctf-a-una-nota-defensiva/">
@@ -18,7 +18,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/blog/blog.css">
-  
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -34,11 +33,11 @@
     <article class="reading">
       <a class="back" href="/">Todas las publicaciones</a>
       <header>
-        <div class="meta"><time datetime="2026-12-14">14 dic 2026</time><span class="category">CTF</span></div>
-        <h1 class="page-title">De un CTF a una nota defensiva</h1>
-        <p class="lead">Cómo convertir una práctica de laboratorio en preguntas que sirvan para revisar una aplicación propia.</p>
+        <div class="meta"><span class="date-label">Fecha del writeup</span><time datetime="2026-05-27">27 may 2026</time><span class="category">CTF</span></div>
+        <h1 class="page-title">Pickle Rick y los datos que la web ya envió</h1>
+        <p class="lead">Volví a mi primer writeup de TryHackMe para fijarme en qué información cruza el límite entre el servidor y el navegador.</p>
       </header>
-      <div class="prose"><h2>Volver al reto con otras preguntas</h2><p>Después de completar un reto en TryHackMe, vuelvo a las notas para identificar qué decisión de diseño permitió el problema. En un ejercicio como Pickle Rick me interesó especialmente la diferencia entre lo que una aplicación muestra en pantalla y los datos que ya ha enviado al navegador.</p><p>Para revisar una aplicación propia, esa diferencia se traduce en preguntas concretas: ¿se enviaron datos que el usuario no necesitaba recibir? ¿Quién puede usar las funciones administrativas? ¿Qué registra el sistema cuando se intenta una acción sin permisos?</p><h2>Dejar una prueba que se pueda repetir</h2><p>Una nota útil conserva el contexto del laboratorio, una observación reproducible y una forma de comprobar que la corrección funciona. Si el problema es de permisos, una prueba debe cubrir al menos el acceso autorizado y la respuesta a una solicitud de una cuenta sin acceso.</p><p>El objetivo es que alguien pueda releer la nota tiempo después y entender qué revisar en su propio proyecto.</p><h2>Fuentes</h2><ul><li><a href="https://tryhackme.com/p/dr3wh4k">Perfil en TryHackMe</a></li><li><a href="https://www.linkedin.com/in/andreusanchezferre/">Publicaciones en LinkedIn</a></li></ul></div>
+      <div class="prose"><h2>Lo que ya recibió el navegador</h2><p>En Pickle Rick me interesó la distancia entre lo que se ve en pantalla y los datos que la aplicación ha enviado. El navegador puede recibir campos que la interfaz nunca dibuja. Para una revisión de seguridad, esa respuesta merece tanta atención como la pantalla.</p><h2>Qué probaría en una aplicación propia</h2><p>Prepararía dos cuentas de prueba y revisaría si cada respuesta contiene solo los datos que esa cuenta necesita. Para las funciones de administración, comprobaría tanto una acción permitida como el rechazo de la misma acción con una cuenta sin permisos.</p><p>La nota del reto acaba así en dos comprobaciones distintas. Una se refiere a los datos que recibe un usuario y la otra a las operaciones que puede realizar.</p><h2>Referencias</h2><ul><li><a href="https://tryhackme.com/room/picklerick">Sala Pickle Rick en TryHackMe</a></li></ul><p class="evidence-note">El writeup original figura en el historial del repositorio desde el 27 de mayo de 2026.</p></div>
     </article>
   </main>
   <footer class="footer">

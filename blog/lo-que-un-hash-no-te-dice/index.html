@@ -18,7 +18,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/blog/blog.css">
-  
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -34,11 +33,11 @@
     <article class="reading">
       <a class="back" href="/">Todas las publicaciones</a>
       <header>
-        <div class="meta"><time datetime="2026-12-14">14 dic 2026</time><span class="category">Desarrollo</span></div>
+        <div class="meta"><span class="date-label">Fecha del proyecto</span><time datetime="2026-07-13">13 jul 2026</time><span class="category">Desarrollo</span></div>
         <h1 class="page-title">Lo que un hash no te dice</h1>
         <p class="lead">Notas de Hash Toolkit sobre las pistas que ofrece el formato de un hash y por qué las contraseñas requieren un tratamiento propio.</p>
       </header>
-      <div class="prose"><h2>El formato es una pista</h2><p>Hash Toolkit nació como un ejercicio en Python para entender mejor las funciones hash. Una cadena hexadecimal de longitud fija da pistas, pero varios algoritmos pueden producir salidas del mismo tamaño. Para identificar un formato con seguridad hacen falta metadatos o contexto del sistema que lo creó.</p><p>En una herramienta de línea de comandos, conviene mostrar candidatos y explicar qué evidencia los respalda. Es mucho más fácil revisar el resultado si la herramienta distingue lo que sabe de lo que ha inferido.</p><h2>El caso de las contraseñas</h2><p>Un hash de archivo ayuda a comprobar si el contenido ha cambiado. Al guardar contraseñas, interesa que cada intento de verificación tenga un coste. Las funciones de derivación diseñadas para contraseñas permiten ajustar ese coste.</p><p>Una sal independiente hace que la misma contraseña produzca valores distintos en cuentas distintas. La función elegida, sus parámetros y la sal forman parte del formato que el sistema necesita guardar para poder verificar la contraseña en el futuro.</p><h2>Fuentes</h2><ul><li><a href="https://www.linkedin.com/in/andreusanchezferre/">Presentación del proyecto en LinkedIn</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">Guía de almacenamiento de contraseñas de OWASP</a></li></ul></div>
+      <div class="prose"><h2>El formato es una pista</h2><p>Hash Toolkit nació como un ejercicio en Python para entender mejor las funciones hash. Una cadena hexadecimal de longitud fija da pistas, pero varios algoritmos pueden producir salidas del mismo tamaño. Para identificar un formato con seguridad hacen falta metadatos o contexto del sistema que lo creó.</p><p>En una herramienta de línea de comandos, conviene mostrar candidatos y explicar qué evidencia los respalda. Es mucho más fácil revisar el resultado si la herramienta distingue lo que sabe de lo que ha inferido.</p><h2>El caso de las contraseñas</h2><p>Un hash de archivo ayuda a comprobar si el contenido ha cambiado. Al guardar contraseñas, interesa que cada intento de verificación tenga un coste. Las funciones de derivación diseñadas para contraseñas permiten ajustar ese coste.</p><p>Una sal independiente hace que la misma contraseña produzca valores distintos en cuentas distintas. La función elegida, sus parámetros y la sal forman parte del formato que el sistema necesita guardar para poder verificar la contraseña en el futuro.</p><h2>Referencias</h2><ul><li><a href="https://github.com/dr3wh4k/Hash-Identifier-Cracker/commit/819b1a5459918cc113270ed18f2abd50f5573755">Publicación inicial de Hash Toolkit en GitHub</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">Guía de almacenamiento de contraseñas de OWASP</a></li></ul></div>
     </article>
   </main>
   <footer class="footer">

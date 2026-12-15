@@ -32,38 +32,138 @@
   </header>
   <main id="contenido" class="wrap index-layout">
     <section aria-labelledby="publicaciones">
-      <h1 class="sr-only" id="publicaciones">Cuaderno de sistemas</h1>
-      <ul class="feed"><li class="post-card" data-category="Sistemas">
-      <a href="/blog/poner-a-prueba-un-raid/">
-        <div class="meta"><time datetime="2026-12-14">14 dic 2026</time><span class="category">Sistemas</span></div>
-        <h2>Poner a prueba un RAID antes de necesitarlo</h2>
-        <p class="summary">Un RAID 1 puede seguir atendiendo peticiones con un disco menos. La prueba consiste en enterarse del fallo, comprobar la reconstrucción y verificar que vuelve a estar sano.</p>
+      <header class="index-heading">
+        <h1 id="publicaciones">Cuaderno de sistemas</h1>
+        <p>Writeups de CTF, proyectos de ciberseguridad y prácticas de sistemas.</p>
+      </header>
+      <section class="filters" aria-label="Buscar y filtrar publicaciones" hidden>
+        <label for="buscar" class="sr-only">Buscar publicaciones</label>
+        <input id="buscar" class="search" type="search" placeholder="Buscar publicaciones">
+        <div class="chips" role="group" aria-label="Filtrar por tema"><button type="button" data-category="" aria-pressed="true">Todas</button><button type="button" data-category="OSINT" aria-pressed="false">OSINT</button><button type="button" data-category="Sistemas" aria-pressed="false">Sistemas</button><button type="button" data-category="Redes" aria-pressed="false">Redes</button><button type="button" data-category="Desarrollo" aria-pressed="false">Desarrollo</button><button type="button" data-category="CTF" aria-pressed="false">CTF</button></div>
+        <p class="sr-only" id="search-status" aria-live="polite"></p>
+      </section>
+      <ul class="feed"><li class="post-card" data-category="OSINT">
+      <a href="/blog/leer-un-informe-de-exposicion/">
+        <div class="meta"><time datetime="2026-12-11">11 dic 2026</time><span class="category">OSINT</span></div>
+        <h2>Qué significa un 73/100 en OSINT Exposure Score</h2>
+        <p class="summary">La demo de mi herramienta devuelve 73/100. Para interpretarlo hay que mirar los hallazgos, las fuentes que respondieron y la evidencia que conserva el informe.</p>
       </a>
     </li>
 <li class="post-card" data-category="OSINT">
-      <a href="/blog/leer-un-informe-de-exposicion/">
-        <div class="meta"><time datetime="2026-12-14">14 dic 2026</time><span class="category">OSINT</span></div>
-        <h2>Cómo leer un informe de exposición</h2>
-        <p class="summary">Qué aprendí al separar hallazgos, cobertura y confianza en OSINT Exposure Score.</p>
+      <a href="/blog/osint-del-hallazgo-a-la-prioridad/">
+        <div class="meta"><time datetime="2026-12-10">10 dic 2026</time><span class="category">OSINT</span></div>
+        <h2>OSINT: del hallazgo a la prioridad</h2>
+        <p class="summary">Un caso simulado de OSINT Exposure Score en el que una puntuación baja convive con una actuación prioritaria.</p>
+      </a>
+    </li>
+<li class="post-card" data-category="Sistemas">
+      <a href="/blog/lvm-ampliar-y-restaurar/">
+        <div class="meta"><time datetime="2026-12-09">9 dic 2026</time><span class="category">Sistemas</span></div>
+        <h2>Amplié un volumen LVM y recuperé una carpeta borrada</h2>
+        <p class="summary">En Operación Servidor Blindado, el volumen de proyectos pasó de 770 MiB a 2,8 GiB y conservó el montaje. Después comprobé una restauración con SHA-256.</p>
+      </a>
+    </li>
+<li class="post-card" data-category="Sistemas">
+      <a href="/blog/luks2-dos-vias-de-acceso/">
+        <div class="meta"><time datetime="2026-12-09">9 dic 2026</time><span class="category">Sistemas</span></div>
+        <h2>Dos contraseñas y un volumen cifrado con LUKS2</h2>
+        <p class="summary">Probé dos ranuras de claves y comprobé el montaje tras reiniciar. La recuperación de la cabecera quedó documentada por separado.</p>
+      </a>
+    </li>
+<li class="post-card" data-category="Sistemas">
+      <a href="/blog/poner-a-prueba-un-raid/">
+        <div class="meta"><time datetime="2026-12-03">3 dic 2026</time><span class="category">Sistemas</span></div>
+        <h2>Qué vi en Debian cuando falló un disco del RAID</h2>
+        <p class="summary">Un espejo de Debian, un disco de reserva y tres lecturas de /proc/mdstat para verificar el fallo y la recuperación.</p>
+      </a>
+    </li>
+<li class="post-card" data-category="Sistemas">
+      <a href="/blog/truenas-stripe-mirror-raidz1/">
+        <div class="meta"><time datetime="2026-12-01">1 dic 2026</time><span class="category">Sistemas</span></div>
+        <h2>La prueba que faltaba en mi comparativa de TrueNAS</h2>
+        <p class="summary">Corregí una tabla que atribuía al stripe el comportamiento de un espejo. A partir de ahí, separé el resultado esperado de la evidencia de la prueba.</p>
+      </a>
+    </li>
+<li class="post-card" data-category="Redes">
+      <a href="/blog/thinklab-cuando-falla-el-dns/">
+        <div class="meta"><time datetime="2026-11-23">23 nov 2026</time><span class="category">Redes</span></div>
+        <h2>ThinkLab y el diagnóstico de un DNS que dejó de responder</h2>
+        <p class="summary">La guía de incidencias del laboratorio empieza por averiguar a quién afecta el fallo y qué sigue funcionando.</p>
+      </a>
+    </li>
+<li class="post-card" data-category="Sistemas">
+      <a href="/blog/thinklab-orden-de-recuperacion/">
+        <div class="meta"><time datetime="2026-11-23">23 nov 2026</time><span class="category">Sistemas</span></div>
+        <h2>Qué levantar primero cuando cae el laboratorio</h2>
+        <p class="summary">El plan de contingencia de ThinkLab ordena la recuperación por dependencias, desde las comunicaciones hasta los clientes.</p>
+      </a>
+    </li>
+<li class="post-card" data-category="Desarrollo">
+      <a href="/blog/hawkscan-un-inventario-que-se-puede-comparar/">
+        <div class="meta"><time datetime="2026-10-31">31 oct 2026</time><span class="category">Desarrollo</span></div>
+        <h2>HawkScan: un inventario que se puede comparar</h2>
+        <p class="summary">El diseño de una herramienta en Python para registrar servicios observados en un laboratorio autorizado y revisar los cambios del inventario.</p>
+      </a>
+    </li>
+<li class="post-card" data-category="Redes">
+      <a href="/blog/cybernova-trafico-entre-redes/">
+        <div class="meta"><time datetime="2026-10-26">26 oct 2026</time><span class="category">Redes</span></div>
+        <h2>CyberNova y el tráfico que debe cruzar cada red</h2>
+        <p class="summary">En el diseño de una empresa de cuatro sedes, la parte interesante empezó al decidir qué comunicaciones debían cruzar cada segmento.</p>
+      </a>
+    </li>
+<li class="post-card" data-category="Desarrollo">
+      <a href="/blog/primer-repositorio-asix/">
+        <div class="meta"><time datetime="2026-10-05">5 oct 2026</time><span class="category">Desarrollo</span></div>
+        <h2>Mi primer README en ASIX</h2>
+        <p class="summary">Cómo empecé a usar Git y Markdown para que otra persona pudiera retomar una práctica de Linux desde el repositorio.</p>
+      </a>
+    </li>
+<li class="post-card" data-category="CTF">
+      <a href="/blog/firsthacking-version-e-inventario/">
+        <div class="meta"><time datetime="2026-09-28">28 sept 2026</time><span class="category">CTF</span></div>
+        <h2>FirstHacking y la versión que merece una segunda comprobación</h2>
+        <p class="summary">Qué me enseñó un servicio FTP de DockerLabs sobre la diferencia entre reconocer una versión y confirmar qué paquete está instalado.</p>
+      </a>
+    </li>
+<li class="post-card" data-category="OSINT">
+      <a href="/blog/phishing-como-documentar-una-investigacion/">
+        <div class="meta"><time datetime="2026-09-24">24 sept 2026</time><span class="category">OSINT</span></div>
+        <h2>Phishing: cómo documentar una investigación</h2>
+        <p class="summary">Una lectura defensiva de mi investigación sobre una página sospechosa, centrada en evidencias, fechas y límites de atribución.</p>
+      </a>
+    </li>
+<li class="post-card" data-category="CTF">
+      <a href="/blog/fools-mate-reglas-del-servidor/">
+        <div class="meta"><time datetime="2026-09-19">19 sept 2026</time><span class="category">CTF</span></div>
+        <h2>Fool’s Mate y la regla que solo conocía el navegador</h2>
+        <p class="summary">Un tablero de ajedrez me dejó una pregunta que sirve para cualquier aplicación web. ¿Quién aplica las reglas, la interfaz o el servidor?</p>
       </a>
     </li>
 <li class="post-card" data-category="Desarrollo">
       <a href="/blog/lo-que-un-hash-no-te-dice/">
-        <div class="meta"><time datetime="2026-12-14">14 dic 2026</time><span class="category">Desarrollo</span></div>
+        <div class="meta"><time datetime="2026-07-13">13 jul 2026</time><span class="category">Desarrollo</span></div>
         <h2>Lo que un hash no te dice</h2>
         <p class="summary">Notas de Hash Toolkit sobre las pistas que ofrece el formato de un hash y por qué las contraseñas requieren un tratamiento propio.</p>
       </a>
     </li>
 <li class="post-card" data-category="CTF">
+      <a href="/blog/cap-que-cuenta-una-captura-de-red/">
+        <div class="meta"><time datetime="2026-05-30">30 may 2026</time><span class="category">CTF</span></div>
+        <h2>CAP: qué cuenta una captura de red</h2>
+        <p class="summary">A partir de un reto de Hack The Box, una reflexión sobre lo que registra una captura y cómo manejarla en un análisis defensivo.</p>
+      </a>
+    </li>
+<li class="post-card" data-category="CTF">
       <a href="/blog/de-un-ctf-a-una-nota-defensiva/">
-        <div class="meta"><time datetime="2026-12-14">14 dic 2026</time><span class="category">CTF</span></div>
-        <h2>De un CTF a una nota defensiva</h2>
-        <p class="summary">Cómo convertir una práctica de laboratorio en preguntas que sirvan para revisar una aplicación propia.</p>
+        <div class="meta"><time datetime="2026-05-27">27 may 2026</time><span class="category">CTF</span></div>
+        <h2>Pickle Rick y los datos que la web ya envió</h2>
+        <p class="summary">Volví a mi primer writeup de TryHackMe para fijarme en qué información cruza el límite entre el servidor y el navegador.</p>
       </a>
     </li></ul>
       <p id="no-posts" hidden>No hay publicaciones que coincidan con la búsqueda.</p>
     </section>
-    <aside class="sidebar" aria-label="Autor y búsqueda">
+    <aside class="sidebar" aria-label="Sobre el autor">
       <section class="author panel" aria-labelledby="autor">
         <div class="identity">
           <img class="avatar" src="/favicon.png" alt="" width="46" height="46">
@@ -71,12 +171,6 @@
         </div>
         <p>Estudiante de ASIX en el CIPFP Batoi. Escribo sobre Linux, redes, ciberseguridad y proyectos en Python.</p>
         <div class="author-links"><a href="https://github.com/dr3wh4k">GitHub</a><a href="https://www.linkedin.com/in/andreusanchezferre/">LinkedIn</a><a href="https://tryhackme.com/p/dr3wh4k">TryHackMe</a></div>
-      </section>
-      <section class="filters panel" aria-label="Buscar y filtrar publicaciones" hidden>
-        <label for="buscar" class="sr-only">Buscar publicaciones</label>
-        <input id="buscar" class="search" type="search" placeholder="Buscar publicaciones">
-        <div class="chips" role="group" aria-label="Filtrar por tema"><button type="button" data-category="" aria-pressed="true">Todas</button><button type="button" data-category="Sistemas" aria-pressed="false">Sistemas</button><button type="button" data-category="OSINT" aria-pressed="false">OSINT</button><button type="button" data-category="Desarrollo" aria-pressed="false">Desarrollo</button><button type="button" data-category="CTF" aria-pressed="false">CTF</button></div>
-        <p class="sr-only" id="search-status" aria-live="polite"></p>
       </section>
     </aside>
   </main>

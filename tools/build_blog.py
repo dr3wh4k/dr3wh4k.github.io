@@ -1,7 +1,6 @@
 """Generate the static blog from blog/posts.json. No third-party dependencies."""
 
-from datetime import date, datetime, timezone
-from email.utils import format_datetime
+from datetime import date
 from html import escape
 import json
 import re
@@ -29,7 +28,7 @@ def shell(title, description, path, main, *, active="", article=False, script=Fa
         nav_items.append(f'<a href="{url}"{current}>{label}</a>')
     nav = "\n".join(nav_items)
     kind = "article" if article else "website"
-    scripts = '<script src="/blog/blog.js" defer></script>' if script else ""
+    scripts = '  <script src="/blog/blog.js" defer></script>\n' if script else ""
     return f"""<!doctype html>
 <html lang="es">
 <head>
@@ -50,8 +49,7 @@ def shell(title, description, path, main, *, active="", article=False, script=Fa
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/blog/blog.css">
-  {scripts}
-</head>
+{scripts}</head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
@@ -76,10 +74,11 @@ def post_url(post):
     return BASE + post["slug"] + "/"
 
 
-def metadata(post):
+def metadata(post, *, show_date_label=False):
     date_value = date.fromisoformat(post["date"])
     label = f"{date_value.day} {MONTHS[date_value.month - 1]} {date_value.year}"
-    return (f'<div class="meta"><time datetime="{date_value.isoformat()}">{label}</time>'
+    context = f'<span class="date-label">{escape(post["date_label"])}</span>' if show_date_label else ""
+    return (f'<div class="meta">{context}<time datetime="{date_value.isoformat()}">{label}</time>'
             f'<span class="category">{escape(post["category"])}</span></div>')
 
 
@@ -102,11 +101,20 @@ def home(posts):
     </li>""" for post in posts)
     main = f"""<main id="contenido" class="wrap index-layout">
     <section aria-labelledby="publicaciones">
-      <h1 class="sr-only" id="publicaciones">{NAME}</h1>
+      <header class="index-heading">
+        <h1 id="publicaciones">{NAME}</h1>
+        <p>Writeups de CTF, proyectos de ciberseguridad y prácticas de sistemas.</p>
+      </header>
+      <section class="filters" aria-label="Buscar y filtrar publicaciones" hidden>
+        <label for="buscar" class="sr-only">Buscar publicaciones</label>
+        <input id="buscar" class="search" type="search" placeholder="Buscar publicaciones">
+        <div class="chips" role="group" aria-label="Filtrar por tema">{controls}</div>
+        <p class="sr-only" id="search-status" aria-live="polite"></p>
+      </section>
       <ul class="feed">{cards}</ul>
       <p id="no-posts" hidden>No hay publicaciones que coincidan con la búsqueda.</p>
     </section>
-    <aside class="sidebar" aria-label="Autor y búsqueda">
+    <aside class="sidebar" aria-label="Sobre el autor">
       <section class="author panel" aria-labelledby="autor">
         <div class="identity">
           <img class="avatar" src="/favicon.png" alt="" width="46" height="46">
@@ -115,15 +123,21 @@ def home(posts):
         <p>Estudiante de ASIX en el CIPFP Batoi. Escribo sobre Linux, redes, ciberseguridad y proyectos en Python.</p>
         {social_links()}
       </section>
-      <section class="filters panel" aria-label="Buscar y filtrar publicaciones" hidden>
-        <label for="buscar" class="sr-only">Buscar publicaciones</label>
-        <input id="buscar" class="search" type="search" placeholder="Buscar publicaciones">
-        <div class="chips" role="group" aria-label="Filtrar por tema">{controls}</div>
-        <p class="sr-only" id="search-status" aria-live="polite"></p>
-      </section>
     </aside>
   </main>"""
     return shell("Publicaciones", DESCRIPTION, "/", main, active="posts", script=True)
+
+
+def cover_figure(cover):
+    if not cover:
+        return ""
+    kind = " cover-logo" if cover.get("kind") == "logo" else ""
+    return f"""      <figure class="cover{kind}">
+        <img src="{BASE}imagenes/{escape(cover["file"])}" width="{cover["width"]}" height="{cover["height"]}"
+             alt="{escape(cover["alt"])}" decoding="async">
+        <figcaption>{escape(cover["caption"])}</figcaption>
+      </figure>
+"""
 
 
 def article(post):
@@ -131,20 +145,23 @@ def article(post):
     for section in post["sections"]:
         content += f'<h2>{escape(section["heading"])}</h2>'
         content += "".join(f"<p>{escape(paragraph)}</p>" for paragraph in section["paragraphs"])
+    sources = ""
     if post.get("sources"):
-        content += "<h2>Fuentes</h2><ul>"
-        content += "".join(f'<li><a href="{escape(s["url"])}">{escape(s["label"])}</a></li>'
+        sources = "<h2>Referencias</h2><ul>"
+        sources += "".join(f'<li><a href="{escape(s["url"])}">{escape(s["label"])}</a></li>'
                            for s in post["sources"])
-        content += "</ul>"
+        sources += "</ul>"
+    if post.get("evidence_note"):
+        sources += f'<p class="evidence-note">{escape(post["evidence_note"])}</p>'
     main = f"""<main id="contenido" class="wrap">
     <article class="reading">
       <a class="back" href="/">Todas las publicaciones</a>
       <header>
-        {metadata(post)}
+        {metadata(post, show_date_label=True)}
         <h1 class="page-title">{escape(post["title"])}</h1>
         <p class="lead">{escape(post["description"])}</p>
       </header>
-      <div class="prose">{content}</div>
+{cover_figure(post.get("cover"))}      <div class="prose">{content}{sources}</div>
     </article>
   </main>"""
     return shell(post["title"], post["description"], post_url(post), main, article=True)
@@ -177,10 +194,8 @@ def rss(posts):
     for post in posts:
         item = ET.SubElement(channel, "item")
         url = SITE + post_url(post)
-        published = datetime.fromisoformat(post["date"]).replace(tzinfo=timezone.utc)
         for tag, text in [("title", post["title"]), ("link", url), ("guid", url),
-                          ("description", post["description"]), ("category", post["category"]),
-                          ("pubDate", format_datetime(published, usegmt=True))]:
+                          ("description", post["description"]), ("category", post["category"])]:
             ET.SubElement(item, tag).text = text
     ET.indent(root)
     ET.ElementTree(root).write(BLOG / "feed.xml", encoding="utf-8", xml_declaration=True)
@@ -197,6 +212,10 @@ def main():
     if (len(slugs) != len(set(slugs)) or "sobre-mi" in slugs
             or any(not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) for slug in slugs)):
         raise ValueError("Cada entrada necesita un identificador de URL único y válido.")
+    for post in posts:
+        cover = post.get("cover")
+        if cover and not (BLOG / "imagenes" / cover["file"]).is_file():
+            raise ValueError(f'No se encuentra la imagen de {post["slug"]}.')
     posts.sort(key=lambda post: date.fromisoformat(post["date"]), reverse=True)
     write(ROOT / "index.html", home(posts))
     write(BLOG / "index.html", f"""<!doctype html>

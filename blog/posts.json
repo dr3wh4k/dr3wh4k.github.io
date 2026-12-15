@@ -1,64 +1,488 @@
 [
   {
-    "slug": "poner-a-prueba-un-raid",
-    "title": "Poner a prueba un RAID antes de necesitarlo",
-    "date": "2026-12-14",
-    "category": "Sistemas",
-    "description": "Un RAID 1 puede seguir atendiendo peticiones con un disco menos. La prueba consiste en enterarse del fallo, comprobar la reconstrucción y verificar que vuelve a estar sano.",
-    "sections": [
-      {
-        "heading": "Una prueba con principio y fin",
-        "paragraphs": [
-          "En un laboratorio de Debian preparé un espejo con dos miembros activos y un disco de reserva. Antes de simular un fallo, comprobé que el conjunto estaba sincronizado y tomé una instantánea de la máquina virtual.",
-          "Con un miembro marcado como defectuoso, el comprobador del RAID devolvió código 1 y escribió una alerta en el diario de systemd. Después de reincorporar el disco, esperé a que terminara la reconstrucción: /proc/mdstat volvió a mostrar [UU] y el comprobador devolvió 0."
-        ]
-      },
-      {
-        "heading": "Pasar de revisar a mano a recibir una señal",
-        "paragraphs": [
-          "El comprobador lee el estado que publica el kernel y registra la alerta con logger. Un cron de root lo ejecuta cada cinco minutos. Así la prueba deja dos evidencias distintas: el estado del conjunto en el momento de la comprobación y el registro que queda cuando el conjunto vuelve a estar sano.",
-          "También probé la rotación de copias de proyectos. Cuatro ejecuciones con retención de tres dejaron los tres archivos más recientes. Verifiqué el contenido de uno de ellos leyendo su índice. Para una recuperación hay que comprobar por separado que se puede restaurar y volver a abrir el contenido."
-        ]
-      },
-      {
-        "heading": "Qué protege el espejo",
-        "paragraphs": [
-          "El RAID 1 replica bloques. Si se borra un archivo, el borrado se replica en ambos miembros. La copia de seguridad cubre otro problema, y su utilidad depende de dónde se guarda, cuánto se conserva y cómo se comprueba la restauración."
-        ]
-      }
-    ]
-  },
-  {
     "slug": "leer-un-informe-de-exposicion",
-    "title": "Cómo leer un informe de exposición",
-    "date": "2026-12-14",
+    "title": "Qué significa un 73/100 en OSINT Exposure Score",
+    "date": "2026-12-11",
     "category": "OSINT",
-    "description": "Qué aprendí al separar hallazgos, cobertura y confianza en OSINT Exposure Score.",
+    "description": "La demo de mi herramienta devuelve 73/100. Para interpretarlo hay que mirar los hallazgos, las fuentes que respondieron y la evidencia que conserva el informe.",
     "sections": [
       {
-        "heading": "Un número necesita contexto",
+        "heading": "Abrir el informe antes de interpretar el número",
         "paragraphs": [
-          "OSINT Exposure Score es un proyecto en Python para revisiones autorizadas de exposición pública. Su informe distingue la exposición observada, la cobertura de las fuentes consultadas y la confianza de los hallazgos. Si falta cobertura, la ausencia de resultados aporta menos información.",
-          "La demo del repositorio usa datos simulados y devuelve 73/100 con 12 hallazgos únicos. El número sirve para ordenar una revisión. Para entenderlo, conviene abrir el informe y ver qué evidencias contribuyeron, cuántas fuentes respondieron y qué casos necesitan verificación."
+          "La demo de OSINT Exposure Score reúne 12 hallazgos únicos y seis fuentes automatizadas simuladas. El 73/100 resume ese conjunto y sirve para ordenar una revisión. Al abrir el informe puedo ver qué evidencias contribuyeron y qué fuentes tenían cobertura."
         ]
       },
       {
-        "heading": "La evidencia detrás de cada hallazgo",
+        "heading": "Contar un incidente una sola vez",
         "paragraphs": [
-          "Dos fuentes pueden informar del mismo evento. Conservar ambas referencias ayuda a revisar la procedencia. Agruparlas en un único hallazgo evita que un solo evento sume dos veces.",
-          "En el caso de estudio del proyecto, una coincidencia de GitHub se descarta después de validarla y queda documentada una fuente sin cobertura. Esas dos decisiones explican mejor el informe que el número final por sí solo."
+          "En la demo, Have I Been Pwned y DeHashed aportan observaciones sobre el mismo incidente. La actualización del 11 de diciembre reúne ambas observaciones en un hallazgo y mantiene sus referencias. Así puedo contrastar la procedencia sin sumar dos veces el mismo evento.",
+          "La cobertura se registra aparte. Si un proveedor queda sin consultar, el informe puede explicar dónde quedó un hueco incluso cuando el resto de las fuentes devuelven un resultado."
         ]
       }
     ],
     "sources": [
-      {"label": "OSINT Exposure Score en GitHub", "url": "https://github.com/dr3wh4k/OSINT-Exposure-Score"},
-      {"label": "Caso de estudio con datos simulados", "url": "https://github.com/dr3wh4k/OSINT-Exposure-Score/blob/main/docs/caso-de-estudio.md"}
+      {
+        "label": "Demo y documentación de OSINT Exposure Score",
+        "url": "https://github.com/dr3wh4k/OSINT-Exposure-Score"
+      },
+      {
+        "label": "Cambio que conserva la evidencia de cada fuente",
+        "url": "https://github.com/dr3wh4k/OSINT-Exposure-Score/commit/35c8a993854a509cb1cdb9a3eea10bee8aa772b1"
+      }
+    ],
+    "date_label": "Fecha de la actualización"
+  },
+  {
+    "slug": "osint-del-hallazgo-a-la-prioridad",
+    "title": "OSINT: del hallazgo a la prioridad",
+    "date": "2026-12-10",
+    "date_label": "Fecha del escenario simulado",
+    "category": "OSINT",
+    "description": "Un caso simulado de OSINT Exposure Score en el que una puntuación baja convive con una actuación prioritaria.",
+    "cover": {
+      "file": "osint-exposure-score.webp",
+      "width": 512,
+      "height": 512,
+      "kind": "logo",
+      "alt": "Logotipo de OSINT Exposure Score con un radar y barras de exposición",
+      "caption": "Logotipo de OSINT Exposure Score, del repositorio del proyecto."
+    },
+    "sections": [
+      {
+        "heading": "Una exposición que sí cambia el orden de trabajo",
+        "paragraphs": [
+          "El caso de estudio de Observatorio Nébula usa una cuenta de servicio ficticia para plantear una duda sencilla: ¿qué merece atención primero cuando un informe reúne señales de distinta calidad? En el escenario, la cuenta sigue activa, puede escribir en el repositorio de informes y la última rotación registrada es anterior al incidente simulado.",
+          "Dos proveedores devuelven referencias al mismo incidente. El informe agrupa ambas en un único hallazgo y conserva las dos referencias. La combinación de evidencia y acceso vigente justifica revisar la cuenta antes que una coincidencia aislada."
+        ]
+      },
+      {
+        "heading": "Una puntuación más baja y la misma prioridad",
+        "paragraphs": [
+          "Tras verificar que una coincidencia de GitHub correspondía a una plantilla, la puntuación baja de 21/100 a 17/100. El hallazgo principal sigue siendo prioritario porque retirar un falso positivo no cambia los permisos de la cuenta.",
+          "La revisión automatizada cubre cinco de seis fuentes. Hunter.io quedó fuera del ejercicio, así que el informe deja esa parte abierta. Para cerrar la acción, el caso exige comprobar la revocación de la credencial anterior, verificar el funcionamiento de la integración y documentar la revisión de accesos."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Caso de estudio sintético en el repositorio",
+        "url": "https://github.com/dr3wh4k/OSINT-Exposure-Score/blob/main/docs/caso-de-estudio.md"
+      }
     ]
+  },
+  {
+    "slug": "lvm-ampliar-y-restaurar",
+    "title": "Amplié un volumen LVM y recuperé una carpeta borrada",
+    "date": "2026-12-09",
+    "date_label": "Fecha de la práctica",
+    "category": "Sistemas",
+    "description": "En Operación Servidor Blindado, el volumen de proyectos pasó de 770 MiB a 2,8 GiB y conservó el montaje. Después comprobé una restauración con SHA-256.",
+    "sections": [
+      {
+        "heading": "Una ampliación que se puede comprobar",
+        "paragraphs": [
+          "Antes de cambiar nada guardé el uso del volumen de proyectos y su identificador de montaje. El sistema de archivos mostraba unos 770 MiB de capacidad. Después de la ampliación mostró aproximadamente 2,8 GiB y el identificador de montaje seguía siendo el mismo."
+        ]
+      },
+      {
+        "heading": "La recuperación era una prueba aparte",
+        "paragraphs": [
+          "Preparé una carpeta con datos de prueba, la borré deliberadamente y la recuperé durante el ejercicio. Comprobé con SHA-256 que el archivo restaurado coincidía con el original. Esa comparación da una señal sobre el contenido además de confirmar que la carpeta vuelve a aparecer."
+        ]
+      },
+      {
+        "heading": "Qué demuestran las dos pruebas",
+        "paragraphs": [
+          "La ampliación responde a un problema de capacidad. Restaurar los datos responde a un borrado. Conservar evidencia de las dos operaciones permite revisar qué mecanismo intervino en cada caso."
+        ]
+      }
+    ],
+    "evidence_note": "Evidencias de la fase 4 de Operación Servidor Blindado, 9 de diciembre de 2026."
+  },
+  {
+    "slug": "luks2-dos-vias-de-acceso",
+    "title": "Dos contraseñas y un volumen cifrado con LUKS2",
+    "date": "2026-12-09",
+    "date_label": "Fecha de la práctica",
+    "category": "Sistemas",
+    "description": "Probé dos ranuras de claves y comprobé el montaje tras reiniciar. La recuperación de la cabecera quedó documentada por separado.",
+    "sections": [
+      {
+        "heading": "Abrir el mismo volumen de dos formas",
+        "paragraphs": [
+          "En la fase de cifrado de Operación Servidor Blindado probé dos contraseñas en ranuras distintas de un volumen LUKS2. Las capturas del laboratorio registran las dos ranuras y el montaje posterior al arranque."
+        ]
+      },
+      {
+        "heading": "La cabecera también forma parte de la recuperación",
+        "paragraphs": [
+          "Guardé una copia de la cabecera y un hash para comprobar su integridad. La cabecera contiene metadatos necesarios para desbloquear el volumen. Su copia requiere custodia propia, y el contenido del volumen necesita su propia estrategia de copia."
+        ]
+      },
+      {
+        "heading": "Qué anotaría al operar el sistema",
+        "paragraphs": [
+          "Dejaría por escrito quién puede desbloquear el volumen, cuándo se probó cada vía y qué versión de la cabecera corresponde al estado actual. Eso permite distinguir un problema de arranque de un problema con las claves del volumen."
+        ]
+      }
+    ],
+    "evidence_note": "Evidencias de la fase 5 de Operación Servidor Blindado, 9 de diciembre de 2026."
+  },
+  {
+    "slug": "poner-a-prueba-un-raid",
+    "title": "Qué vi en Debian cuando falló un disco del RAID",
+    "date": "2026-12-03",
+    "category": "Sistemas",
+    "description": "Un espejo de Debian, un disco de reserva y tres lecturas de /proc/mdstat para verificar el fallo y la recuperación.",
+    "sections": [
+      {
+        "heading": "El espejo sano antes de tocar nada",
+        "paragraphs": [
+          "En la fase 3 de Operación Servidor Blindado monté un RAID 1 con dos miembros activos y un disco de reserva. Guardé la salida de /proc/mdstat después de reiniciar la máquina virtual. Los dos miembros figuraban activos y el espejo mostraba [UU]."
+        ]
+      },
+      {
+        "heading": "De [U_] a [UU]",
+        "paragraphs": [
+          "Al simular el fallo, la salida pasó a [U_]. En otra lectura del ejercicio, el kernel mostraba el porcentaje de reconstrucción mientras uno de los miembros seguía marcado con un guion bajo. Guardé ambas evidencias para poder distinguir un conjunto degradado de uno que ya se estaba reconstruyendo.",
+          "La última lectura volvió a mostrar [UU]. Comparar las capturas en ese orden permite comprobar la transición completa y deja una referencia para cuando se repita la prueba."
+        ]
+      },
+      {
+        "heading": "Qué queda por verificar",
+        "paragraphs": [
+          "La salida de mdstat describe el estado del conjunto. Para comprobar un servicio haría otra prueba desde el cliente, y para demostrar que se puede recuperar un archivo borrado hace falta una copia independiente y una restauración."
+        ]
+      }
+    ],
+    "date_label": "Fecha de la práctica",
+    "evidence_note": "Evidencias de la fase 3 de Operación Servidor Blindado, 3 de diciembre de 2026."
+  },
+  {
+    "slug": "truenas-stripe-mirror-raidz1",
+    "title": "La prueba que faltaba en mi comparativa de TrueNAS",
+    "date": "2026-12-01",
+    "date_label": "Fecha de la corrección",
+    "category": "Sistemas",
+    "description": "Corregí una tabla que atribuía al stripe el comportamiento de un espejo. A partir de ahí, separé el resultado esperado de la evidencia de la prueba.",
+    "sections": [
+      {
+        "heading": "Tres configuraciones con tres resultados esperados",
+        "paragraphs": [
+          "En mi proyecto individual de ISO y FHW preparé discos virtuales para comparar Stripe, Mirror y RAIDZ1 en TrueNAS SCALE. Un stripe reparte bloques entre discos sin redundancia. Un mirror conserva copias en sus miembros. RAIDZ1 usa paridad para tolerar el fallo de una unidad."
+        ]
+      },
+      {
+        "heading": "Una corrección técnica y una comprobación pendiente",
+        "paragraphs": [
+          "En el documento del 1 de diciembre corregí el resultado esperado del stripe: si se pierde un miembro, el conjunto queda inaccesible. Dejé el resultado observado como pendiente de verificar con la evidencia de la prueba."
+        ]
+      },
+      {
+        "heading": "Qué debe quedar en la siguiente captura",
+        "paragraphs": [
+          "En una repetición guardaría el estado inicial del conjunto, el estado tras retirar una unidad virtual y el resultado de leer un archivo de prueba. Esa secuencia permite comprobar la disponibilidad de los datos además del estado que muestra TrueNAS."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Corrección del 1 de diciembre en GitHub",
+        "url": "https://github.com/dr3wh4k/Proyecto-FHW-ISO-individual/commit/f38a0650"
+      },
+      {
+        "label": "Comparativa de almacenamiento en TrueNAS",
+        "url": "https://github.com/dr3wh4k/Proyecto-FHW-ISO-individual/blob/main/docs/07-backups-recuperacion.md"
+      }
+    ]
+  },
+  {
+    "slug": "thinklab-cuando-falla-el-dns",
+    "title": "ThinkLab y el diagnóstico de un DNS que dejó de responder",
+    "date": "2026-11-23",
+    "date_label": "Fecha de la guía",
+    "category": "Redes",
+    "description": "La guía de incidencias del laboratorio empieza por averiguar a quién afecta el fallo y qué sigue funcionando.",
+    "sections": [
+      {
+        "heading": "El mismo mensaje puede venir de sitios distintos",
+        "paragraphs": [
+          "En ThinkLab, el laboratorio de grupo, documentamos cómo partir de un síntoma en vez de empezar por una máquina concreta. Si un único cliente falla, comparo su configuración con la de otro que funciona. Si falla todo un segmento, sigo la pista a los componentes compartidos."
+        ]
+      },
+      {
+        "heading": "Acotar desde el cliente",
+        "paragraphs": [
+          "La guía propone revisar el enlace, la dirección asignada, la puerta de enlace y la resolución de nombres. Un cliente que puede comunicarse con otros sistemas por dirección, pero falla al resolver nombres, da una pista concreta sobre la capa que conviene investigar."
+        ]
+      },
+      {
+        "heading": "Dejar la incidencia lista para el siguiente turno",
+        "paragraphs": [
+          "Registro la hora, la hipótesis, la comprobación que la respalda y el resultado del cambio. Para cerrar la incidencia, repito la operación original desde un cliente afectado y guardo la evidencia en el mismo registro."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Método de incidencias de ThinkLab",
+        "url": "https://github.com/dr3wh4k/Proyecto_ISO/blob/main/xuletes/metode-incidencia.md"
+      }
+    ]
+  },
+  {
+    "slug": "thinklab-orden-de-recuperacion",
+    "title": "Qué levantar primero cuando cae el laboratorio",
+    "date": "2026-11-23",
+    "date_label": "Fecha del plan",
+    "category": "Sistemas",
+    "description": "El plan de contingencia de ThinkLab ordena la recuperación por dependencias, desde las comunicaciones hasta los clientes.",
+    "sections": [
+      {
+        "heading": "Una VM restaurada necesita algo más que arrancar",
+        "paragraphs": [
+          "En el plan de grupo dejamos anotado que el entorno de virtualización depende de las comunicaciones y del almacenamiento. Antes de recuperar un servidor virtual con Proxmox, necesito acceso al recurso que guarda la copia. Antes de probar el dominio desde un cliente, necesito que el DNS del entorno responda."
+        ]
+      },
+      {
+        "heading": "Recuperar en orden y comprobar al pasar de fase",
+        "paragraphs": [
+          "La propuesta del laboratorio empieza por comunicaciones, sigue por TrueNAS y Proxmox, pasa a los servidores virtuales y termina en los clientes. Cada paso debe dejar lista una dependencia para el siguiente. La comprobación final es la operación que el usuario necesitaba realizar."
+        ]
+      },
+      {
+        "heading": "Medir los tiempos que aparecen en el plan",
+        "paragraphs": [
+          "El documento marca los objetivos de tiempo y pérdida de datos como propuestas por verificar. En un simulacro anotaría cuánto tarda la recuperación y hasta qué punto temporal se pueden recuperar datos. Esas dos medidas permiten revisar si el plan cumple lo que promete."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Cambio que incorpora el plan de contingencia",
+        "url": "https://github.com/dr3wh4k/Proyecto_ISO/commits/main/xuletes/pla-contingencia-rapid.md"
+      }
+    ]
+  },
+  {
+    "slug": "hawkscan-un-inventario-que-se-puede-comparar",
+    "title": "HawkScan: un inventario que se puede comparar",
+    "date": "2026-10-31",
+    "date_label": "Fecha del proyecto",
+    "category": "Desarrollo",
+    "description": "El diseño de una herramienta en Python para registrar servicios observados en un laboratorio autorizado y revisar los cambios del inventario.",
+    "cover": {
+      "file": "hawkscan.webp",
+      "width": 512,
+      "height": 512,
+      "kind": "logo",
+      "alt": "Logotipo de HawkScan",
+      "caption": "Logotipo de HawkScan, del repositorio del proyecto."
+    },
+    "sections": [
+      {
+        "heading": "Del terminal a un registro que se pueda revisar",
+        "paragraphs": [
+          "HawkScan es un proyecto en Python que registra servicios TCP observados y exporta los resultados a JSON o CSV. En una red de laboratorio, ese formato permite volver al resultado y contrastarlo con el inventario esperado sin tener que recuperar una salida de terminal.",
+          "El CSV es cómodo para revisar filas y cotejarlas con una lista de activos. El JSON conserva una estructura que otros programas pueden leer. Los dos formatos ayudan a responder qué cambió y dónde queda registrada la observación."
+        ]
+      },
+      {
+        "heading": "Separar observación y conclusión",
+        "paragraphs": [
+          "Que un servicio responda aporta evidencia de que está disponible desde el punto de observación. Identificar con certeza qué software lo ofrece requiere información del propio sistema. Un registro útil conserva el nivel de certeza y el alcance de lo que se pudo observar.",
+          "En una revisión defensiva, un cambio inesperado abre una comprobación: puede deberse a un despliegue previsto, a un cambio de configuración o a que las dos observaciones se hicieron desde puntos distintos de la red."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Repositorio público de HawkScan",
+        "url": "https://github.com/dr3wh4k/Hawkscan"
+      }
+    ]
+  },
+  {
+    "slug": "cybernova-trafico-entre-redes",
+    "title": "CyberNova y el tráfico que debe cruzar cada red",
+    "date": "2026-10-26",
+    "date_label": "Fecha del diseño",
+    "category": "Redes",
+    "description": "En el diseño de una empresa de cuatro sedes, la parte interesante empezó al decidir qué comunicaciones debían cruzar cada segmento.",
+    "sections": [
+      {
+        "heading": "Del organigrama al mapa de redes",
+        "paragraphs": [
+          "CyberNova es una empresa ficticia del proyecto intermodular. El diseño reparte la infraestructura entre cuatro sedes y contempla una DMZ para los servicios públicos. En la red interna separa áreas como administración, comercial, producción y soporte."
+        ]
+      },
+      {
+        "heading": "El diagrama se convierte en una lista de pruebas",
+        "paragraphs": [
+          "Para revisar ese diseño empezaría por el portal de clientes. Los visitantes necesitan llegar al portal y el equipo que lo mantiene necesita administrar el servicio. Cada flujo tiene un origen y un destino distintos, y el cortafuegos puede aplicar una política diferente a cada uno."
+        ]
+      },
+      {
+        "heading": "La misma regla en las cuatro sedes",
+        "paragraphs": [
+          "Una topología repetida facilita comparar configuraciones. Si una sede termina con una excepción, documentaría qué función la necesita y cómo comprobarla. Así queda claro si un cambio posterior corrige una desviación o rompe una función prevista."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Diseño de CyberNova en GitHub",
+        "url": "https://github.com/dr3wh4k/Proyecto-Intermodular"
+      },
+      {
+        "label": "Cambio en el diseño de red del 26 de octubre",
+        "url": "https://github.com/dr3wh4k/Proyecto-Intermodular/commit/2f59fde9e22742d265c7f3aa18ec01d90e672771"
+      }
+    ]
+  },
+  {
+    "slug": "primer-repositorio-asix",
+    "title": "Mi primer README en ASIX",
+    "date": "2026-10-05",
+    "date_label": "Fecha del repositorio",
+    "category": "Desarrollo",
+    "description": "Cómo empecé a usar Git y Markdown para que otra persona pudiera retomar una práctica de Linux desde el repositorio.",
+    "sections": [
+      {
+        "heading": "El primer cambio que se podía seguir",
+        "paragraphs": [
+          "En mi primer repositorio de ASIX documenté los objetivos de la práctica y un ejemplo con whoami. Era una prueba pequeña. Permitía explicar qué se quería aprender, cómo comprobarlo y qué trabajo quedaba pendiente."
+        ]
+      },
+      {
+        "heading": "Del resultado a una comprobación",
+        "paragraphs": [
+          "Una captura puede enseñar el resultado de un comando. El README puede añadir el contexto que falta: qué cuenta estaba usando, qué esperaba ver y qué paso venía después. Un ejemplo corto con ese contexto se puede retomar desde otra máquina."
+        ]
+      },
+      {
+        "heading": "El historial como parte de la documentación",
+        "paragraphs": [
+          "Los cambios del mismo día conservan la creación y las revisiones del README. Cuando documento un laboratorio más largo sigo usando esa estructura: objetivo, comprobación y resultado observado."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Primer repositorio de ASIX",
+        "url": "https://github.com/dr3wh4k/pi-asix-batoi-2627"
+      },
+      {
+        "label": "Commit inicial del 5 de octubre",
+        "url": "https://github.com/dr3wh4k/pi-asix-batoi-2627/commit/3d64f876"
+      }
+    ]
+  },
+  {
+    "slug": "firsthacking-version-e-inventario",
+    "title": "FirstHacking y la versión que merece una segunda comprobación",
+    "date": "2026-09-28",
+    "date_label": "Fecha del writeup",
+    "category": "CTF",
+    "description": "Qué me enseñó un servicio FTP de DockerLabs sobre la diferencia entre reconocer una versión y confirmar qué paquete está instalado.",
+    "sections": [
+      {
+        "heading": "El nombre de un servicio es el principio de la revisión",
+        "paragraphs": [
+          "En FirstHacking, un laboratorio de DockerLabs, la versión histórica que presentaba el servicio FTP orientaba el ejercicio. En una revisión defensiva la trataría como un indicio hasta poder contrastarla con el inventario del equipo."
+        ]
+      },
+      {
+        "heading": "Cruzar lo observado con lo instalado",
+        "paragraphs": [
+          "Registraría el nombre que anuncia el servicio, el paquete que consta en el sistema y el origen de la imagen o del paquete. Un banner puede estar personalizado y una distribución puede aplicar un parche sin cambiar la versión principal que muestra el software."
+        ]
+      },
+      {
+        "heading": "Cerrar el hallazgo desde el inventario",
+        "paragraphs": [
+          "La revisión acaba cuando puedo justificar por qué el servicio sigue activo y qué versión mantiene el equipo. Si el servicio se retira, comprobaría su ausencia desde la red de administración y actualizaría el inventario con la evidencia del cambio."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Plataforma DockerLabs",
+        "url": "https://dockerlabs.es/"
+      }
+    ],
+    "evidence_note": "El writeup de DockerLabs FirstHacking se añadió al repositorio el 28 de septiembre de 2026."
+  },
+  {
+    "slug": "phishing-como-documentar-una-investigacion",
+    "title": "Phishing: cómo documentar una investigación",
+    "date": "2026-09-24",
+    "date_label": "Fecha del proyecto",
+    "category": "OSINT",
+    "description": "Una lectura defensiva de mi investigación sobre una página sospechosa, centrada en evidencias, fechas y límites de atribución.",
+    "cover": {
+      "file": "investigacion-phishing.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Lupa sobre notas de investigación con información ocultada, en un escritorio oscuro",
+      "caption": "Ilustración editorial de una revisión de evidencias."
+    },
+    "sections": [
+      {
+        "heading": "Una cronología para observaciones que cambian",
+        "paragraphs": [
+          "El repositorio documenta una investigación sobre la infraestructura asociada a una página promocional sospechosa. Reúne observaciones de registro de dominio, DNS y certificados, además de evidencias de la página. Guardar la fecha de cada observación ayuda a interpretar cambios posteriores.",
+          "La pregunta útil para cada pieza es qué demuestra por sí sola. Un certificado puede documentar una asociación técnica en un momento determinado. La identidad de la persona que controla una página requiere otro tipo de evidencia."
+        ]
+      },
+      {
+        "heading": "El límite de una infraestructura compartida",
+        "paragraphs": [
+          "Una CDN o un proveedor de DNS puede atender servicios de clientes muy distintos. Dos sitios que comparten proveedor todavía pueden tener operadores independientes. El informe debe conservar esa incertidumbre al describir relaciones.",
+          "Para compartir un hallazgo con un equipo defensivo, separaría las observaciones verificadas de las hipótesis pendientes y conservaría las capturas con su contexto. El repositorio original documenta el caso; aquí presento la forma de leer y comunicar sus evidencias."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Investigación original en GitHub",
+        "url": "https://github.com/dr3wh4k/Phishing-Infrastructure-Investigation-OSINT-Threat-Intelligence"
+      }
+    ]
+  },
+  {
+    "slug": "fools-mate-reglas-del-servidor",
+    "title": "Fool’s Mate y la regla que solo conocía el navegador",
+    "date": "2026-09-19",
+    "date_label": "Fecha del writeup",
+    "category": "CTF",
+    "description": "Un tablero de ajedrez me dejó una pregunta que sirve para cualquier aplicación web. ¿Quién aplica las reglas, la interfaz o el servidor?",
+    "sections": [
+      {
+        "heading": "Una jugada rechazada en pantalla",
+        "paragraphs": [
+          "Fool’s Mate presenta un tablero en el navegador. Mi writeup documenta una diferencia entre la decisión que mostraba la interfaz y la que aplicaba el servidor. La jugada cumplía la sintaxis esperada, pero incumplía una regla particular del reto."
+        ]
+      },
+      {
+        "heading": "El servidor decide qué jugadas forman parte de la partida",
+        "paragraphs": [
+          "Si el navegador recibe una regla para avisar antes al jugador, el servidor puede aplicar esa misma regla al procesar el turno. Ahí es donde puede comprobar el estado de la partida, a quién le toca mover y si la operación está permitida."
+        ]
+      },
+      {
+        "heading": "Dos partidas de prueba",
+        "paragraphs": [
+          "En un juego propio guardaría un estado inicial reproducible, verificaría una jugada válida y comprobaría que una jugada prohibida deja el tablero y el turno tal como estaban. Revisaría el resultado almacenado además del mensaje que recibe el jugador."
+        ]
+      }
+    ],
+    "evidence_note": "La versión completa del writeup se añadió al repositorio de CTF el 19 de septiembre de 2026."
   },
   {
     "slug": "lo-que-un-hash-no-te-dice",
     "title": "Lo que un hash no te dice",
-    "date": "2026-12-14",
+    "date": "2026-07-13",
     "category": "Desarrollo",
     "description": "Notas de Hash Toolkit sobre las pistas que ofrece el formato de un hash y por qué las contraseñas requieren un tratamiento propio.",
     "sections": [
@@ -78,35 +502,83 @@
       }
     ],
     "sources": [
-      {"label": "Presentación del proyecto en LinkedIn", "url": "https://www.linkedin.com/in/andreusanchezferre/"},
-      {"label": "Guía de almacenamiento de contraseñas de OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"}
-    ]
+      {
+        "label": "Publicación inicial de Hash Toolkit en GitHub",
+        "url": "https://github.com/dr3wh4k/Hash-Identifier-Cracker/commit/819b1a5459918cc113270ed18f2abd50f5573755"
+      },
+      {
+        "label": "Guía de almacenamiento de contraseñas de OWASP",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+      }
+    ],
+    "date_label": "Fecha del proyecto"
   },
   {
-    "slug": "de-un-ctf-a-una-nota-defensiva",
-    "title": "De un CTF a una nota defensiva",
-    "date": "2026-12-14",
+    "slug": "cap-que-cuenta-una-captura-de-red",
+    "title": "CAP: qué cuenta una captura de red",
+    "date": "2026-05-30",
+    "date_label": "Fecha del writeup",
     "category": "CTF",
-    "description": "Cómo convertir una práctica de laboratorio en preguntas que sirvan para revisar una aplicación propia.",
+    "description": "A partir de un reto de Hack The Box, una reflexión sobre lo que registra una captura y cómo manejarla en un análisis defensivo.",
+    "cover": {
+      "file": "cap-trafico-red.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Cable Ethernet desconectado junto a un cuaderno y una pantalla desenfocada",
+      "caption": "Ilustración editorial sobre el análisis de tráfico."
+    },
     "sections": [
       {
-        "heading": "Volver al reto con otras preguntas",
+        "heading": "Una captura siempre tiene un punto de vista",
         "paragraphs": [
-          "Después de completar un reto en TryHackMe, vuelvo a las notas para identificar qué decisión de diseño permitió el problema. En un ejercicio como Pickle Rick me interesó especialmente la diferencia entre lo que una aplicación muestra en pantalla y los datos que ya ha enviado al navegador.",
-          "Para revisar una aplicación propia, esa diferencia se traduce en preguntas concretas: ¿se enviaron datos que el usuario no necesitaba recibir? ¿Quién puede usar las funciones administrativas? ¿Qué registra el sistema cuando se intenta una acción sin permisos?"
+          "CAP forma parte de mi colección de writeups de Hack The Box. La lección que me interesa conservar es que una captura de tráfico registra lo que se observó en una interfaz y durante un intervalo determinados. Para interpretarla, hay que saber dónde se tomó y qué partes del recorrido quedan fuera.",
+          "Conviene anotar los límites antes de extraer conclusiones. Un flujo que aparece permite estudiar esa comunicación concreta. La ausencia de un flujo deja abiertas varias posibilidades, entre ellas que no pasara por la interfaz observada."
         ]
       },
       {
-        "heading": "Dejar una prueba que se pueda repetir",
+        "heading": "Compartir evidencia sin exponer datos innecesarios",
         "paragraphs": [
-          "Una nota útil conserva el contexto del laboratorio, una observación reproducible y una forma de comprobar que la corrección funciona. Si el problema es de permisos, una prueba debe cubrir al menos el acceso autorizado y la respuesta a una solicitud de una cuenta sin acceso.",
-          "El objetivo es que alguien pueda releer la nota tiempo después y entender qué revisar en su propio proyecto."
+          "Una captura puede contener identificadores, direcciones internas o datos de aplicación. En un informe defensivo es preferible incluir solo los fragmentos necesarios para explicar la observación y limitar quién puede acceder al archivo original.",
+          "La fecha, el alcance y las anotaciones del análisis suelen ser más útiles para el lector que una sucesión de pantallazos sin contexto. Eso permite distinguir qué información se vio y qué quedaría por comprobar."
         ]
       }
     ],
     "sources": [
-      {"label": "Perfil en TryHackMe", "url": "https://tryhackme.com/p/dr3wh4k"},
-      {"label": "Publicaciones en LinkedIn", "url": "https://www.linkedin.com/in/andreusanchezferre/"}
-    ]
+      {
+        "label": "Máquina CAP en Hack The Box",
+        "url": "https://app.hackthebox.com/machines/Cap"
+      }
+    ],
+    "evidence_note": "El writeup original figura en el historial del repositorio desde el 30 de mayo de 2026."
+  },
+  {
+    "slug": "de-un-ctf-a-una-nota-defensiva",
+    "title": "Pickle Rick y los datos que la web ya envió",
+    "date": "2026-05-27",
+    "category": "CTF",
+    "description": "Volví a mi primer writeup de TryHackMe para fijarme en qué información cruza el límite entre el servidor y el navegador.",
+    "sections": [
+      {
+        "heading": "Lo que ya recibió el navegador",
+        "paragraphs": [
+          "En Pickle Rick me interesó la distancia entre lo que se ve en pantalla y los datos que la aplicación ha enviado. El navegador puede recibir campos que la interfaz nunca dibuja. Para una revisión de seguridad, esa respuesta merece tanta atención como la pantalla."
+        ]
+      },
+      {
+        "heading": "Qué probaría en una aplicación propia",
+        "paragraphs": [
+          "Prepararía dos cuentas de prueba y revisaría si cada respuesta contiene solo los datos que esa cuenta necesita. Para las funciones de administración, comprobaría tanto una acción permitida como el rechazo de la misma acción con una cuenta sin permisos.",
+          "La nota del reto acaba así en dos comprobaciones distintas. Una se refiere a los datos que recibe un usuario y la otra a las operaciones que puede realizar."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Sala Pickle Rick en TryHackMe",
+        "url": "https://tryhackme.com/room/picklerick"
+      }
+    ],
+    "date_label": "Fecha del writeup",
+    "evidence_note": "El writeup original figura en el historial del repositorio desde el 27 de mayo de 2026."
   }
 ]

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Dos contraseñas y un volumen cifrado con LUKS2 · Cuaderno de sistemas</title>
+  <meta name="description" content="Probé dos ranuras de claves y comprobé el montaje tras reiniciar. La recuperación de la cabecera quedó documentada por separado.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Dos contraseñas y un volumen cifrado con LUKS2">
+  <meta property="og:description" content="Probé dos ranuras de claves y comprobé el montaje tras reiniciar. La recuperación de la cabecera quedó documentada por separado.">
+  <meta property="og:url" content="https://dr3wh4k.github.io/blog/luks2-dos-vias-de-acceso/">
+  <meta property="og:site_name" content="Cuaderno de sistemas">
+  <link rel="canonical" href="https://dr3wh4k.github.io/blog/luks2-dos-vias-de-acceso/">
+  <link rel="icon" href="/favicon.png">
+  <link rel="alternate" type="application/rss+xml" title="Cuaderno de sistemas" href="/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="/"><img class="avatar" src="/favicon.png" alt="" width="32" height="32">dr3wh4k.github.io</a>
+      <nav aria-label="Navegación del blog"><a href="/">posts</a>
+<a href="/blog/sobre-mi/">sobre mí</a>
+<a href="/blog/feed.xml">rss</a></nav>
+    </div>
+  </header>
+  <main id="contenido" class="wrap">
+    <article class="reading">
+      <a class="back" href="/">Todas las publicaciones</a>
+      <header>
+        <div class="meta"><span class="date-label">Fecha de la práctica</span><time datetime="2026-12-09">9 dic 2026</time><span class="category">Sistemas</span></div>
+        <h1 class="page-title">Dos contraseñas y un volumen cifrado con LUKS2</h1>
+        <p class="lead">Probé dos ranuras de claves y comprobé el montaje tras reiniciar. La recuperación de la cabecera quedó documentada por separado.</p>
+      </header>
+      <div class="prose"><h2>Abrir el mismo volumen de dos formas</h2><p>En la fase de cifrado de Operación Servidor Blindado probé dos contraseñas en ranuras distintas de un volumen LUKS2. Las capturas del laboratorio registran las dos ranuras y el montaje posterior al arranque.</p><h2>La cabecera también forma parte de la recuperación</h2><p>Guardé una copia de la cabecera y un hash para comprobar su integridad. La cabecera contiene metadatos necesarios para desbloquear el volumen. Su copia requiere custodia propia, y el contenido del volumen necesita su propia estrategia de copia.</p><h2>Qué anotaría al operar el sistema</h2><p>Dejaría por escrito quién puede desbloquear el volumen, cuándo se probó cada vía y qué versión de la cabecera corresponde al estado actual. Eso permite distinguir un problema de arranque de un problema con las claves del volumen.</p><p class="evidence-note">Evidencias de la fase 5 de Operación Servidor Blindado, 9 de diciembre de 2026.</p></div>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-content">
+      <span>Andreu Sánchez Ferre</span>
+      <a href="/blog/feed.xml">Suscribirse por RSS</a>
+    </div>
+  </footer>
+</body>
+</html>
