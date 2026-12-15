@@ -1,6 +1,7 @@
 const filters = document.querySelector(".filters");
 if (filters) {
     const search = filters.querySelector("input");
+    const year = filters.querySelector("select");
     const buttons = [...filters.querySelectorAll("button[data-category]")];
     const cards = [...document.querySelectorAll(".post-card")];
     const status = document.querySelector("#search-status");
@@ -16,9 +17,10 @@ if (filters) {
         let visible = 0;
         for (const card of cards) {
             const matchesCategory = !category || card.dataset.category === category;
+            const matchesYear = !year.value || card.dataset.year === year.value;
             const content = normalize(card.textContent);
             const matchesSearch = words.every(word => content.includes(word));
-            card.hidden = !(matchesCategory && matchesSearch);
+            card.hidden = !(matchesCategory && matchesYear && matchesSearch);
             if (!card.hidden) visible++;
         }
         empty.hidden = visible !== 0;
@@ -27,6 +29,7 @@ if (filters) {
 
     filters.hidden = false;
     search.addEventListener("input", update);
+    year.addEventListener("change", update);
     for (const button of buttons) {
         button.addEventListener("click", () => {
             category = button.dataset.category;
@@ -34,4 +37,5 @@ if (filters) {
             update();
         });
     }
+    update();
 }
