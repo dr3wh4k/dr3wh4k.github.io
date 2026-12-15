@@ -580,5 +580,497 @@
     ],
     "date_label": "Fecha del writeup",
     "evidence_note": "El writeup original figura en el historial del repositorio desde el 27 de mayo de 2026."
+  },
+  {
+    "slug": "sbom-dependencias-versiones",
+    "title": "Un SBOM para saber qué versión lleva tu aplicación",
+    "date": "2025-08-22",
+    "date_label": "Fecha de la consulta pública",
+    "category": "Herramientas",
+    "description": "Una lista de materiales de software permite responder qué versiones llegaron a una compilación y a través de qué dependencias.",
+    "sections": [
+      {
+        "heading": "El inventario que viaja con la compilación",
+        "paragraphs": [
+          "El 22 de agosto de 2025 se publicó en el Federal Register la consulta sobre el borrador de CISA para actualizar los elementos mínimos del SBOM. La idea de base es registrar los componentes y sus relaciones de forma que otro equipo pueda interpretarlos."
+        ]
+      },
+      {
+        "heading": "Directas, transitivas y realmente instaladas",
+        "paragraphs": [
+          "Un manifiesto suele mostrar qué dependencias pidió el proyecto. El inventario de una compilación puede registrar también las que llegaron de forma transitiva y la versión concreta que quedó incorporada. La diferencia importa al buscar qué versiones de un producto contiene una imagen desplegada."
+        ]
+      },
+      {
+        "heading": "La comprobación que haría con dos entregas",
+        "paragraphs": [
+          "Generaría un inventario para cada entrega de prueba y revisaría qué componentes aparecen por primera vez, cuáles cambian de versión y qué relación los introdujo. Vincularía cada fichero al identificador de su compilación para poder recuperar la respuesta meses después."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Apertura de la consulta pública de CISA, Federal Register",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-08-22/html/2025-16147.htm"
+      },
+      {
+        "label": "Borrador de elementos mínimos de un SBOM",
+        "url": "https://downloads.regulations.gov/CISA-2025-0007-0043/attachment_1.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "nist-criptografia-poscuantica-2024",
+    "title": "Tres estándares poscuánticos y dos trabajos distintos",
+    "date": "2024-08-13",
+    "date_label": "Publicación de los estándares",
+    "category": "Curiosidades",
+    "description": "En agosto de 2024, el NIST publicó sus tres primeros estándares poscuánticos. Uno establece claves y los otros dos sirven para firmar.",
+    "sections": [
+      {
+        "heading": "Acordar una clave y acreditar una firma",
+        "paragraphs": [
+          "El NIST publicó FIPS 203, FIPS 204 y FIPS 205 el 13 de agosto de 2024. El primero define ML-KEM para establecer un secreto compartido. Los otros dos especifican ML-DSA y SLH-DSA, esquemas de firma digital."
+        ]
+      },
+      {
+        "heading": "Qué apunta cada parte del inventario",
+        "paragraphs": [
+          "Para revisar un servicio buscaría por separado cómo establece las claves de sesión y cómo autentica a las partes. La primera pregunta ayuda a localizar dependencias de cifrado en tránsito. La segunda lleva a certificados, actualizaciones firmadas y otros artefactos cuya procedencia necesita verificarse."
+        ]
+      },
+      {
+        "heading": "Una prueba de interoperabilidad",
+        "paragraphs": [
+          "En un laboratorio anotaría las dos versiones que intervienen en una conexión y en qué punto falla cuando una parte desconoce el algoritmo. Esa prueba ayuda a decidir qué sistemas necesitan actualizarse juntos."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Aprobación de los tres estándares poscuánticos, NIST",
+        "url": "https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved"
+      }
+    ]
+  },
+  {
+    "slug": "crowdstrike-actualizacion-falcon-2024",
+    "title": "CrowdStrike y los equipos que cayeron con una actualización",
+    "date": "2024-07-19",
+    "date_label": "Fecha de la interrupción",
+    "category": "Incidentes",
+    "description": "Un cambio de configuración del sensor Falcon provocó fallos generalizados en Windows. El caso pone a prueba el despliegue por fases y la recuperación.",
+    "sections": [
+      {
+        "heading": "Una interrupción que empezó con una actualización rutinaria",
+        "paragraphs": [
+          "El 19 de julio de 2024, CrowdStrike distribuyó contenido de configuración para su sensor Falcon en Windows. El informe de la compañía atribuye las caídas a esa actualización. Microsoft estimó que se vieron afectados unos 8,5 millones de dispositivos Windows."
+        ]
+      },
+      {
+        "heading": "Cómo medir una primera tanda",
+        "paragraphs": [
+          "Una actualización por fases permite comparar un grupo pequeño con el resto de la flota. Para ese primer grupo vigilaría el porcentaje de arranques correctos y la disponibilidad de los servicios. El criterio para detener el despliegue debe estar decidido de antemano."
+        ]
+      },
+      {
+        "heading": "La reversión depende de algo que todavía funcione",
+        "paragraphs": [
+          "Si un equipo falla antes de que arranque el agente de administración, la reversión remota puede quedar fuera de alcance. Un ejercicio de recuperación puede comprobar cómo accede el equipo de soporte a una consola y cuánto tarda en devolver una máquina a servicio."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Análisis de causa raíz, CrowdStrike",
+        "url": "https://www.crowdstrike.com/en-us/blog/channel-file-291-rca-available/"
+      },
+      {
+        "label": "Estimación del alcance, Microsoft",
+        "url": "https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/"
+      }
+    ]
+  },
+  {
+    "slug": "xz-utils-lo-que-revelo-una-demora",
+    "title": "XZ Utils y la demora que delató una puerta trasera",
+    "date": "2024-03-29",
+    "date_label": "Fecha de divulgación",
+    "category": "Incidentes",
+    "description": "Una demora llamó la atención de Andrés Freund. La investigación acabó revelando una manipulación en la cadena de suministro de XZ Utils.",
+    "sections": [
+      {
+        "heading": "El aviso salió de una anomalía de rendimiento",
+        "paragraphs": [
+          "El 29 de marzo de 2024 se hicieron públicos los hallazgos de Andrés Freund sobre XZ Utils. Lo que empezó como una investigación de latencias y actividad inesperada en un entorno de pruebas acabó en un aviso por dos versiones comprometidas."
+        ]
+      },
+      {
+        "heading": "Qué hizo falta para medir el alcance",
+        "paragraphs": [
+          "Red Hat cuenta cómo coordinó la revisión con otros equipos y comprobó qué productos podían incluir el componente afectado. Esa pregunta se responde con versiones instaladas y procedencia de los paquetes, incluso cuando el componente llega como dependencia de otro programa."
+        ]
+      },
+      {
+        "heading": "La lección que se queda en el cuaderno",
+        "paragraphs": [
+          "Guardaría una referencia del rendimiento habitual y un inventario de versiones por sistema. Si algo cambia, la primera pista puede llegar desde una métrica de operación. El inventario permite saber qué equipos comparten la misma dependencia y cuáles requieren revisión."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Cronología de la respuesta al incidente de XZ, Red Hat",
+        "url": "https://www.redhat.com/en/blog/understanding-red-hats-response-xz-security-incident"
+      }
+    ]
+  },
+  {
+    "slug": "passkeys-github-claves-publicas",
+    "title": "Qué cambió en GitHub cuando llegaron las passkeys",
+    "date": "2023-09-21",
+    "date_label": "Disponibilidad general en GitHub",
+    "category": "Curiosidades",
+    "description": "Las passkeys usan criptografía de clave pública y vinculan la credencial al sitio. La diferencia se aprecia al compararlas con un código que puedes copiar.",
+    "sections": [
+      {
+        "heading": "La credencial pertenece a un sitio",
+        "paragraphs": [
+          "GitHub habilitó las passkeys de forma general el 21 de septiembre de 2023. En este modelo, el servicio registra una clave pública y un autenticador utiliza la clave privada para firmar un desafío cuando corresponde al sitio registrado."
+        ]
+      },
+      {
+        "heading": "El motivo por el que ayuda frente al phishing",
+        "paragraphs": [
+          "Un código de un solo uso se puede copiar en un formulario falso. Una passkey comprueba el identificador del servicio y la operación criptográfica se vincula al sitio de la cuenta. Esa vinculación reduce el riesgo de entregar una credencial reutilizable a una imitación."
+        ]
+      },
+      {
+        "heading": "El cambio que merece una prueba aparte",
+        "paragraphs": [
+          "Antes de depender de una credencial nueva probaría el inicio de sesión desde los dispositivos que uso y revisaría las opciones de recuperación. El objetivo es saber qué ocurre si se pierde el dispositivo habitual."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Anuncio de disponibilidad general, GitHub",
+        "url": "https://github.blog/news-insights/product-news/passkeys-are-generally-available/"
+      }
+    ]
+  },
+  {
+    "slug": "letsencrypt-mil-millones-certificados",
+    "title": "El día en que Let’s Encrypt llegó al certificado mil millones",
+    "date": "2020-02-27",
+    "date_label": "Fecha del hito",
+    "category": "Curiosidades",
+    "description": "Un hito de HTTPS que se entiende mejor al mirar cómo se automatizan la emisión y la renovación de certificados.",
+    "sections": [
+      {
+        "heading": "Mil millones de emisiones",
+        "paragraphs": [
+          "Let’s Encrypt anunció que emitió su certificado número mil millones el 27 de febrero de 2020. La cifra contaba emisiones acumuladas. Una web puede renovar varias veces y un certificado puede cubrir varios nombres."
+        ]
+      },
+      {
+        "heading": "La parte que cambió la rutina de administración",
+        "paragraphs": [
+          "ACME permite que un cliente y una autoridad certificadora automaticen pasos como demostrar el control de un nombre y solicitar un certificado. La renovación periódica pasa así de depender de una anotación en el calendario a ser una tarea que se puede vigilar."
+        ]
+      },
+      {
+        "heading": "El detalle que comprobaría tras renovar",
+        "paragraphs": [
+          "Revisaría desde el exterior qué certificado recibe un navegador. Puede haberse renovado el archivo en disco mientras el proxy sigue presentando el anterior. Un aviso por fecha de caducidad comprueba lo que ve el visitante y complementa el registro del renovador."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Anuncio del certificado número mil millones, Let’s Encrypt",
+        "url": "https://letsencrypt.org/2020/02/27/one-billion-certs/"
+      }
+    ]
+  },
+  {
+    "slug": "zeek-captura-en-registros",
+    "title": "Zeek y lo que cabe en dos registros de red",
+    "date": "2018-10-18",
+    "date_label": "Anuncio del cambio de nombre en el foro",
+    "category": "Herramientas",
+    "description": "El proyecto antes llamado Bro convierte tráfico observado en registros que se pueden correlacionar sin leer cada paquete.",
+    "sections": [
+      {
+        "heading": "Del nombre Bro a Zeek",
+        "paragraphs": [
+          "En octubre de 2018, el equipo del proyecto anunció el cambio de nombre de Bro a Zeek. El foro conserva el anuncio del día 18. El objetivo del proyecto es analizar el tráfico y convertir observaciones de red en registros estructurados."
+        ]
+      },
+      {
+        "heading": "Dos archivos para empezar a leer una captura",
+        "paragraphs": [
+          "Si abro una captura de laboratorio con una consulta DNS, puedo empezar por dns.log para ver la pregunta y la respuesta observadas. En conn.log puedo ordenar por hora y mirar qué comunicaciones registra el sensor en el mismo intervalo."
+        ]
+      },
+      {
+        "heading": "Una cronología que conserva sus límites",
+        "paragraphs": [
+          "En una investigación anotaría desde qué interfaz se recogió el tráfico y si faltó parte de la captura. Esa información explica qué puede confirmar el registro y qué conviene comprobar en un servidor, un cliente u otro sensor."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Anuncio del cambio de nombre, foro de Zeek",
+        "url": "https://community.zeek.org/t/renaming-the-bro-project/5500"
+      },
+      {
+        "label": "Catálogo de registros de Zeek",
+        "url": "https://docs.zeek.org/en/current/reference/zeekscript/log-files.html"
+      }
+    ]
+  },
+  {
+    "slug": "notpetya-cuando-la-copia-es-lo-unico",
+    "title": "NotPetya y la recuperación de una red entera",
+    "date": "2017-06-27",
+    "date_label": "Fecha del ataque",
+    "category": "Incidentes",
+    "description": "Empezó con una actualización de software usada en Ucrania y acabó interrumpiendo servicios en otros países. La nota de rescate ocultaba un ataque destructivo.",
+    "sections": [
+      {
+        "heading": "La escala empezó en una dependencia compartida",
+        "paragraphs": [
+          "Según la acusación del Departamento de Justicia de Estados Unidos, NotPetya se distribuyó el 27 de junio de 2017 a través del software contable ucraniano M.E.Doc. El incidente alcanzó a organizaciones en otros países, incluido un grupo sanitario de Pensilvania."
+        ]
+      },
+      {
+        "heading": "Qué significa una falsa salida",
+        "paragraphs": [
+          "La acusación describe un programa destructivo disfrazado de ransomware. El mecanismo del rescate carecía de una vía funcional de recuperación. Para las organizaciones afectadas, la capacidad de reconstruir sistemas dependía de recursos disponibles fuera del entorno dañado."
+        ]
+      },
+      {
+        "heading": "Volver a arrancar con menos dependencias",
+        "paragraphs": [
+          "Un simulacro útil puede preguntar de dónde saldrían el inventario, las copias y las credenciales de emergencia si se pierde el dominio corporativo. El último paso es arrancar un servicio aislado con los datos restaurados y comprobar que funciona desde un cliente."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Investigación de NotPetya, Departamento de Justicia de EE. UU.",
+        "url": "https://www.justice.gov/archives/opa/pr/six-russian-gru-officers-charged-connection-worldwide-deployment-destructive-malware-and"
+      }
+    ]
+  },
+  {
+    "slug": "wannacry-el-impacto-en-el-nhs",
+    "title": "WannaCry y las citas que un hospital tuvo que cancelar",
+    "date": "2017-05-12",
+    "date_label": "Inicio del brote mundial",
+    "category": "Incidentes",
+    "description": "El ransomware del 12 de mayo de 2017 obligó al NHS inglés a reorganizar citas y atención. Su auditoría midió el impacto sobre los pacientes.",
+    "sections": [
+      {
+        "heading": "Cuando deja de funcionar el circuito de atención",
+        "paragraphs": [
+          "El 12 de mayo de 2017 empezó un brote global de WannaCry. La National Audit Office británica documentó cómo la pérdida o indisponibilidad de sistemas afectó a citas y operaciones del NHS en Inglaterra. Algunas organizaciones interrumpieron servicios como parte de su respuesta preventiva."
+        ]
+      },
+      {
+        "heading": "Contar pacientes además de ordenadores",
+        "paragraphs": [
+          "La investigación identificó casi 7.000 citas canceladas a partir de los datos disponibles y señaló que el total estimado era mayor. La diferencia importa porque durante un incidente la recogida de datos también puede verse interrumpida."
+        ]
+      },
+      {
+        "heading": "La prueba que llevaría a un ejercicio",
+        "paragraphs": [
+          "Elegiría una función asistencial concreta, como consultar la agenda, e identificaría de qué equipos y datos depende. Luego ensayaría cómo mantener esa función mientras se aísla un segmento y mediría cuánto tarda en recuperarse."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Investigación de WannaCry y el NHS, National Audit Office",
+        "url": "https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/"
+      }
+    ]
+  },
+  {
+    "slug": "heartbleed-despues-del-parche",
+    "title": "Heartbleed y el trabajo que seguía después del parche",
+    "date": "2014-04-07",
+    "date_label": "Fecha del aviso de OpenSSL",
+    "category": "Incidentes",
+    "description": "Un fallo en OpenSSL podía exponer memoria de un proceso. Corregirlo cerraba la fuga y abría una segunda tarea, revisar los secretos que pudieron salir.",
+    "sections": [
+      {
+        "heading": "Una comprobación que faltaba",
+        "paragraphs": [
+          "El aviso de OpenSSL del 7 de abril de 2014 describió un fallo en la extensión heartbeat de TLS. Algunas versiones podían devolver memoria del proceso fuera del espacio previsto. Su contenido dependía de qué datos tuviera cargados el proceso en ese momento."
+        ]
+      },
+      {
+        "heading": "El orden de recuperación",
+        "paragraphs": [
+          "Primero hay que cerrar la exposición y comprobar qué versión ejecuta realmente el servicio después del reinicio. Después se evalúa qué secretos manejaba el proceso y si procede reemplazar certificados y claves, invalidar sesiones o revisar credenciales."
+        ]
+      },
+      {
+        "heading": "La evidencia que queda en el inventario",
+        "paragraphs": [
+          "En una revisión anotaría los servicios expuestos, la ventana temporal y la fecha de cada renovación. Así se puede distinguir la corrección del software de la recuperación de las credenciales que dependían de él."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Aviso de seguridad de OpenSSL del 7 de abril de 2014",
+        "url": "https://openssl-library.org/news/secadv/20140407.txt"
+      }
+    ]
+  },
+  {
+    "slug": "have-i-been-pwned-correo-en-brecha",
+    "title": "Qué significa que tu correo aparezca en una brecha",
+    "date": "2013-12-04",
+    "date_label": "Lanzamiento de Have I Been Pwned",
+    "category": "Herramientas",
+    "description": "La herramienta de Troy Hunt permite consultar si un correo figura en brechas conocidas y ver qué datos incluía cada incidente.",
+    "sections": [
+      {
+        "heading": "Una consulta que salió de varias filtraciones",
+        "paragraphs": [
+          "Troy Hunt creó Have I Been Pwned en diciembre de 2013 para que cualquiera pudiera saber si su correo figuraba en datos expuestos. El resultado depende del catálogo disponible y de cómo se verificó cada incidente."
+        ]
+      },
+      {
+        "heading": "El nombre de la brecha es solo el punto de partida",
+        "paragraphs": [
+          "Leo primero las clases de datos afectadas. Una lista de correos merece atención por el riesgo de mensajes de phishing. Una brecha con contraseñas añade la revisión de la cuenta afectada y de los servicios donde se hubiera reutilizado la misma contraseña."
+        ]
+      },
+      {
+        "heading": "Y si la búsqueda sale vacía",
+        "paragraphs": [
+          "Una consulta sin coincidencias significa que el correo consultado no apareció en el conjunto que pudo comprobar la herramienta. Puede haber incidentes todavía sin documentar. Para registrar una revisión guardaría su fecha y el alcance de la búsqueda."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Historia del lanzamiento, Troy Hunt",
+        "url": "https://www.troyhunt.com/about/"
+      },
+      {
+        "label": "Preguntas frecuentes de Have I Been Pwned",
+        "url": "https://haveibeenpwned.com/FAQs"
+      }
+    ]
+  },
+  {
+    "slug": "wireshark-ethereal-una-conversacion",
+    "title": "Wireshark antes se llamaba Ethereal",
+    "date": "2008-03-31",
+    "date_label": "Lanzamiento de Wireshark 1.0",
+    "category": "Herramientas",
+    "description": "La historia del analizador de red que empezó como Ethereal en 1998 y llegó a su versión 1.0 con otro nombre diez años después.",
+    "sections": [
+      {
+        "heading": "El primer nombre del analizador",
+        "paragraphs": [
+          "Gerald Combs publicó Ethereal en julio de 1998. El proyecto pasó a llamarse Wireshark en 2006 y publicó la versión 1.0 el 31 de marzo de 2008. El cambio de nombre puede explicar por qué algunos manuales antiguos describen la misma idea con el nombre anterior."
+        ]
+      },
+      {
+        "heading": "Una captura doméstica para responder una pregunta",
+        "paragraphs": [
+          "Para estudiar una conexión capturaría unos segundos entre dos máquinas de laboratorio y anotaría la hora de la consulta. Después abriría la lista de conversaciones y escogería la que coincide con los extremos y el intervalo del ejercicio.",
+          "Con esa selección puedo fijarme en la apertura de la conexión, en cuánto tarda en llegar una respuesta y en qué punto termina. Al compartir la captura guardaría solo el intervalo necesario y retiraría datos de aplicación ajenos al ejemplo."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Historia oficial de Wireshark",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/ChIntroHistory.html"
+      },
+      {
+        "label": "Anuncio de Wireshark 1.0",
+        "url": "https://www.wireshark.org/news/20080331.html"
+      }
+    ]
+  },
+  {
+    "slug": "iloveyou-correo-ano-2000",
+    "title": "ILOVEYOU y el peligro de un correo que parece familiar",
+    "date": "2000-05-04",
+    "date_label": "Fecha del brote mundial",
+    "category": "Incidentes",
+    "description": "Un supuesto mensaje de amor recorrió agendas de contactos de todo el mundo. El remitente conocido era parte de su alcance.",
+    "sections": [
+      {
+        "heading": "De una bandeja de entrada a muchas",
+        "paragraphs": [
+          "El 4 de mayo de 2000, el gusano ILOVEYOU se extendió por correo electrónico. Tras ejecutarse el adjunto, enviaba nuevas copias usando la libreta de direcciones. Para muchos destinatarios, el mensaje parecía venir de alguien con quien ya tenían trato."
+        ]
+      },
+      {
+        "heading": "Qué miraría un equipo de correo",
+        "paragraphs": [
+          "El informe de la GAO recoge cómo el brote obligó a coordinar avisos y contención. En un ejercicio moderno buscaría la misma combinación de asunto y huella del adjunto en las trazas de correo. Eso permite distinguir un envío aislado de una campaña que ya alcanzó varios buzones."
+        ]
+      },
+      {
+        "heading": "Una forma de medir la respuesta",
+        "paragraphs": [
+          "En un simulacro con mensajes inocuos cronometraría desde el primer aviso hasta que el equipo puede identificar todas las entregas. Después cotejaría el recuento con las trazas del servidor y comprobaría si los usuarios conocen el canal para reportarlo."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Informe contemporáneo del brote, U.S. Government Accountability Office",
+        "url": "https://www.gao.gov/assets/t-aimd-00-181.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "gusano-morris-internet-1988",
+    "title": "La noche en que el gusano Morris saturó Internet",
+    "date": "1988-11-02",
+    "date_label": "Inicio del incidente",
+    "category": "Incidentes",
+    "description": "En 1988, un programa que se copiaba entre equipos dejó saturada buena parte de la Internet de la época.",
+    "sections": [
+      {
+        "heading": "Un equipo podía recibir varias copias",
+        "paragraphs": [
+          "La noche del 2 de noviembre de 1988 apareció en Internet un programa que se propagaba por sí solo. Según el FBI, alcanzó unos 6.000 ordenadores, una parte importante de la red de entonces. Un mismo equipo podía acumular varias copias y quedarse sin recursos para atender el trabajo habitual.",
+          "Ese detalle explica por qué la disponibilidad se fue perdiendo incluso en máquinas que seguían encendidas. La suma de procesos consumía recursos hasta hacer que el sistema apenas respondiera."
+        ]
+      },
+      {
+        "heading": "Cómo coordinar la respuesta con la red saturada",
+        "paragraphs": [
+          "Los administradores debían identificar qué máquinas seguían operativas y compartir avisos mientras parte de la red estaba degradada. El FBI sitúa la creación del CERT Coordination Center entre las consecuencias del incidente."
+        ]
+      },
+      {
+        "heading": "La comprobación que llevaría a un simulacro",
+        "paragraphs": [
+          "Prepararía un inventario de los servicios esenciales, un canal de coordinación externo y una prueba de aislamiento con acceso de administración por separado. Tras recuperar un equipo, comprobaría desde otro segmento que vuelve a prestar su servicio."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Cronología del gusano Morris, FBI",
+        "url": "https://www.fbi.gov/history/cases-and-criminals/morris-worm"
+      }
+    ]
   }
 ]

@@ -15,7 +15,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.65 var(
 [hidden] { display: none !important; }
 a { color: inherit; text-underline-offset: .2em; }
 a:hover { color: #fff; }
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
 ::selection { color: white; background: #972020; }
 .wrap { width: min(100% - 3rem, 68rem); margin-inline: auto; }
 .skip { position: absolute; z-index: 4; inset: .5rem auto auto .5rem; transform: translateY(-160%); background: white; color: var(--bg); padding: .5rem 1rem; }
@@ -54,7 +54,9 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .author-links a { display: inline-flex; align-items: center; min-height: 2.1rem; color: var(--muted); }
 .author-links a:hover { color: var(--accent-text); }
 .filters { border-bottom: 1px solid var(--line); padding-block-end: .95rem; }
-.search { display: block; width: min(100%, 22rem); padding: .52rem .7rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: .35rem; font: .95rem/1.5 var(--font); }
+.filter-fields { display: flex; flex-wrap: wrap; gap: .55rem; }
+.search, .archive-year { min-width: 0; max-width: 100%; padding: .52rem .7rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: .35rem; font: .95rem/1.5 var(--font); }
+.search { flex: 1 1 12rem; max-width: 22rem; }
 .search::placeholder { color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: .32rem; margin-top: .55rem; }
 .chips button { min-height: 2rem; background: transparent; color: var(--muted); border: 1px solid var(--line); padding: .18rem .56rem; border-radius: .28rem; font: .95rem var(--mono); cursor: pointer; }

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>CrowdStrike y los equipos que cayeron con una actualización · Cuaderno de sistemas</title>
+  <meta name="description" content="Un cambio de configuración del sensor Falcon provocó fallos generalizados en Windows. El caso pone a prueba el despliegue por fases y la recuperación.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="CrowdStrike y los equipos que cayeron con una actualización">
+  <meta property="og:description" content="Un cambio de configuración del sensor Falcon provocó fallos generalizados en Windows. El caso pone a prueba el despliegue por fases y la recuperación.">
+  <meta property="og:url" content="https://dr3wh4k.github.io/blog/crowdstrike-actualizacion-falcon-2024/">
+  <meta property="og:site_name" content="Cuaderno de sistemas">
+  <link rel="canonical" href="https://dr3wh4k.github.io/blog/crowdstrike-actualizacion-falcon-2024/">
+  <link rel="icon" href="/favicon.png">
+  <link rel="alternate" type="application/rss+xml" title="Cuaderno de sistemas" href="/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="/"><img class="avatar" src="/favicon.png" alt="" width="32" height="32">dr3wh4k.github.io</a>
+      <nav aria-label="Navegación del blog"><a href="/">posts</a>
+<a href="/blog/sobre-mi/">sobre mí</a>
+<a href="/blog/feed.xml">rss</a></nav>
+    </div>
+  </header>
+  <main id="contenido" class="wrap">
+    <article class="reading">
+      <a class="back" href="/">Todas las publicaciones</a>
+      <header>
+        <div class="meta"><span class="date-label">Fecha de la interrupción</span><time datetime="2024-07-19">19 jul 2024</time><span class="category">Incidentes</span></div>
+        <h1 class="page-title">CrowdStrike y los equipos que cayeron con una actualización</h1>
+        <p class="lead">Un cambio de configuración del sensor Falcon provocó fallos generalizados en Windows. El caso pone a prueba el despliegue por fases y la recuperación.</p>
+      </header>
+      <div class="prose"><h2>Una interrupción que empezó con una actualización rutinaria</h2><p>El 19 de julio de 2024, CrowdStrike distribuyó contenido de configuración para su sensor Falcon en Windows. El informe de la compañía atribuye las caídas a esa actualización. Microsoft estimó que se vieron afectados unos 8,5 millones de dispositivos Windows.</p><h2>Cómo medir una primera tanda</h2><p>Una actualización por fases permite comparar un grupo pequeño con el resto de la flota. Para ese primer grupo vigilaría el porcentaje de arranques correctos y la disponibilidad de los servicios. El criterio para detener el despliegue debe estar decidido de antemano.</p><h2>La reversión depende de algo que todavía funcione</h2><p>Si un equipo falla antes de que arranque el agente de administración, la reversión remota puede quedar fuera de alcance. Un ejercicio de recuperación puede comprobar cómo accede el equipo de soporte a una consola y cuánto tarda en devolver una máquina a servicio.</p><h2>Referencias</h2><ul><li><a href="https://www.crowdstrike.com/en-us/blog/channel-file-291-rca-available/">Análisis de causa raíz, CrowdStrike</a></li><li><a href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/">Estimación del alcance, Microsoft</a></li></ul></div>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-content">
+      <span>Andreu Sánchez Ferre</span>
+      <a href="/blog/feed.xml">Suscribirse por RSS</a>
+    </div>
+  </footer>
+</body>
+</html>

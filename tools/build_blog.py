@@ -89,10 +89,12 @@ def social_links():
 
 def home(posts):
     categories = list(dict.fromkeys(post["category"] for post in posts))
+    years = sorted({date.fromisoformat(post["date"]).year for post in posts}, reverse=True)
+    year_options = "".join(f'<option value="{year}">{year}</option>' for year in years)
     controls = '<button type="button" data-category="" aria-pressed="true">Todas</button>'
     controls += "".join(f'<button type="button" data-category="{escape(c)}" aria-pressed="false">{escape(c)}</button>'
                         for c in categories)
-    cards = "\n".join(f"""<li class="post-card" data-category="{escape(post["category"])}">
+    cards = "\n".join(f"""<li class="post-card" data-category="{escape(post["category"])}" data-year="{date.fromisoformat(post["date"]).year}">
       <a href="{post_url(post)}">
         {metadata(post)}
         <h2>{escape(post["title"])}</h2>
@@ -103,11 +105,15 @@ def home(posts):
     <section aria-labelledby="publicaciones">
       <header class="index-heading">
         <h1 id="publicaciones">{NAME}</h1>
-        <p>Writeups de CTF, proyectos de ciberseguridad y prácticas de sistemas.</p>
+        <p>Writeups de CTF, proyectos, herramientas e historias de ciberseguridad.</p>
       </header>
       <section class="filters" aria-label="Buscar y filtrar publicaciones" hidden>
-        <label for="buscar" class="sr-only">Buscar publicaciones</label>
-        <input id="buscar" class="search" type="search" placeholder="Buscar publicaciones">
+        <div class="filter-fields">
+          <label for="buscar" class="sr-only">Buscar publicaciones</label>
+          <input id="buscar" class="search" type="search" placeholder="Buscar publicaciones">
+          <label for="anio" class="sr-only">Año del archivo</label>
+          <select id="anio" class="archive-year"><option value="">Todos los años</option>{year_options}</select>
+        </div>
         <div class="chips" role="group" aria-label="Filtrar por tema">{controls}</div>
         <p class="sr-only" id="search-status" aria-live="polite"></p>
       </section>

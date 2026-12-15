@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Un SBOM para saber qué versión lleva tu aplicación · Cuaderno de sistemas</title>
+  <meta name="description" content="Una lista de materiales de software permite responder qué versiones llegaron a una compilación y a través de qué dependencias.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Un SBOM para saber qué versión lleva tu aplicación">
+  <meta property="og:description" content="Una lista de materiales de software permite responder qué versiones llegaron a una compilación y a través de qué dependencias.">
+  <meta property="og:url" content="https://dr3wh4k.github.io/blog/sbom-dependencias-versiones/">
+  <meta property="og:site_name" content="Cuaderno de sistemas">
+  <link rel="canonical" href="https://dr3wh4k.github.io/blog/sbom-dependencias-versiones/">
+  <link rel="icon" href="/favicon.png">
+  <link rel="alternate" type="application/rss+xml" title="Cuaderno de sistemas" href="/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="/"><img class="avatar" src="/favicon.png" alt="" width="32" height="32">dr3wh4k.github.io</a>
+      <nav aria-label="Navegación del blog"><a href="/">posts</a>
+<a href="/blog/sobre-mi/">sobre mí</a>
+<a href="/blog/feed.xml">rss</a></nav>
+    </div>
+  </header>
+  <main id="contenido" class="wrap">
+    <article class="reading">
+      <a class="back" href="/">Todas las publicaciones</a>
+      <header>
+        <div class="meta"><span class="date-label">Fecha de la consulta pública</span><time datetime="2025-08-22">22 ago 2025</time><span class="category">Herramientas</span></div>
+        <h1 class="page-title">Un SBOM para saber qué versión lleva tu aplicación</h1>
+        <p class="lead">Una lista de materiales de software permite responder qué versiones llegaron a una compilación y a través de qué dependencias.</p>
+      </header>
+      <div class="prose"><h2>El inventario que viaja con la compilación</h2><p>El 22 de agosto de 2025 se publicó en el Federal Register la consulta sobre el borrador de CISA para actualizar los elementos mínimos del SBOM. La idea de base es registrar los componentes y sus relaciones de forma que otro equipo pueda interpretarlos.</p><h2>Directas, transitivas y realmente instaladas</h2><p>Un manifiesto suele mostrar qué dependencias pidió el proyecto. El inventario de una compilación puede registrar también las que llegaron de forma transitiva y la versión concreta que quedó incorporada. La diferencia importa al buscar qué versiones de un producto contiene una imagen desplegada.</p><h2>La comprobación que haría con dos entregas</h2><p>Generaría un inventario para cada entrega de prueba y revisaría qué componentes aparecen por primera vez, cuáles cambian de versión y qué relación los introdujo. Vincularía cada fichero al identificador de su compilación para poder recuperar la respuesta meses después.</p><h2>Referencias</h2><ul><li><a href="https://www.govinfo.gov/content/pkg/FR-2025-08-22/html/2025-16147.htm">Apertura de la consulta pública de CISA, Federal Register</a></li><li><a href="https://downloads.regulations.gov/CISA-2025-0007-0043/attachment_1.pdf">Borrador de elementos mínimos de un SBOM</a></li></ul></div>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-content">
+      <span>Andreu Sánchez Ferre</span>
+      <a href="/blog/feed.xml">Suscribirse por RSS</a>
+    </div>
+  </footer>
+</body>
+</html>

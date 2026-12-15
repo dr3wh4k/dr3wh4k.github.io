@@ -125,5 +125,103 @@
       <description>Volví a mi primer writeup de TryHackMe para fijarme en qué información cruza el límite entre el servidor y el navegador.</description>
       <category>CTF</category>
     </item>
+    <item>
+      <title>Un SBOM para saber qué versión lleva tu aplicación</title>
+      <link>https://dr3wh4k.github.io/blog/sbom-dependencias-versiones/</link>
+      <guid>https://dr3wh4k.github.io/blog/sbom-dependencias-versiones/</guid>
+      <description>Una lista de materiales de software permite responder qué versiones llegaron a una compilación y a través de qué dependencias.</description>
+      <category>Herramientas</category>
+    </item>
+    <item>
+      <title>Tres estándares poscuánticos y dos trabajos distintos</title>
+      <link>https://dr3wh4k.github.io/blog/nist-criptografia-poscuantica-2024/</link>
+      <guid>https://dr3wh4k.github.io/blog/nist-criptografia-poscuantica-2024/</guid>
+      <description>En agosto de 2024, el NIST publicó sus tres primeros estándares poscuánticos. Uno establece claves y los otros dos sirven para firmar.</description>
+      <category>Curiosidades</category>
+    </item>
+    <item>
+      <title>CrowdStrike y los equipos que cayeron con una actualización</title>
+      <link>https://dr3wh4k.github.io/blog/crowdstrike-actualizacion-falcon-2024/</link>
+      <guid>https://dr3wh4k.github.io/blog/crowdstrike-actualizacion-falcon-2024/</guid>
+      <description>Un cambio de configuración del sensor Falcon provocó fallos generalizados en Windows. El caso pone a prueba el despliegue por fases y la recuperación.</description>
+      <category>Incidentes</category>
+    </item>
+    <item>
+      <title>XZ Utils y la demora que delató una puerta trasera</title>
+      <link>https://dr3wh4k.github.io/blog/xz-utils-lo-que-revelo-una-demora/</link>
+      <guid>https://dr3wh4k.github.io/blog/xz-utils-lo-que-revelo-una-demora/</guid>
+      <description>Una demora llamó la atención de Andrés Freund. La investigación acabó revelando una manipulación en la cadena de suministro de XZ Utils.</description>
+      <category>Incidentes</category>
+    </item>
+    <item>
+      <title>Qué cambió en GitHub cuando llegaron las passkeys</title>
+      <link>https://dr3wh4k.github.io/blog/passkeys-github-claves-publicas/</link>
+      <guid>https://dr3wh4k.github.io/blog/passkeys-github-claves-publicas/</guid>
+      <description>Las passkeys usan criptografía de clave pública y vinculan la credencial al sitio. La diferencia se aprecia al compararlas con un código que puedes copiar.</description>
+      <category>Curiosidades</category>
+    </item>
+    <item>
+      <title>El día en que Let’s Encrypt llegó al certificado mil millones</title>
+      <link>https://dr3wh4k.github.io/blog/letsencrypt-mil-millones-certificados/</link>
+      <guid>https://dr3wh4k.github.io/blog/letsencrypt-mil-millones-certificados/</guid>
+      <description>Un hito de HTTPS que se entiende mejor al mirar cómo se automatizan la emisión y la renovación de certificados.</description>
+      <category>Curiosidades</category>
+    </item>
+    <item>
+      <title>Zeek y lo que cabe en dos registros de red</title>
+      <link>https://dr3wh4k.github.io/blog/zeek-captura-en-registros/</link>
+      <guid>https://dr3wh4k.github.io/blog/zeek-captura-en-registros/</guid>
+      <description>El proyecto antes llamado Bro convierte tráfico observado en registros que se pueden correlacionar sin leer cada paquete.</description>
+      <category>Herramientas</category>
+    </item>
+    <item>
+      <title>NotPetya y la recuperación de una red entera</title>
+      <link>https://dr3wh4k.github.io/blog/notpetya-cuando-la-copia-es-lo-unico/</link>
+      <guid>https://dr3wh4k.github.io/blog/notpetya-cuando-la-copia-es-lo-unico/</guid>
+      <description>Empezó con una actualización de software usada en Ucrania y acabó interrumpiendo servicios en otros países. La nota de rescate ocultaba un ataque destructivo.</description>
+      <category>Incidentes</category>
+    </item>
+    <item>
+      <title>WannaCry y las citas que un hospital tuvo que cancelar</title>
+      <link>https://dr3wh4k.github.io/blog/wannacry-el-impacto-en-el-nhs/</link>
+      <guid>https://dr3wh4k.github.io/blog/wannacry-el-impacto-en-el-nhs/</guid>
+      <description>El ransomware del 12 de mayo de 2017 obligó al NHS inglés a reorganizar citas y atención. Su auditoría midió el impacto sobre los pacientes.</description>
+      <category>Incidentes</category>
+    </item>
+    <item>
+      <title>Heartbleed y el trabajo que seguía después del parche</title>
+      <link>https://dr3wh4k.github.io/blog/heartbleed-despues-del-parche/</link>
+      <guid>https://dr3wh4k.github.io/blog/heartbleed-despues-del-parche/</guid>
+      <description>Un fallo en OpenSSL podía exponer memoria de un proceso. Corregirlo cerraba la fuga y abría una segunda tarea, revisar los secretos que pudieron salir.</description>
+      <category>Incidentes</category>
+    </item>
+    <item>
+      <title>Qué significa que tu correo aparezca en una brecha</title>
+      <link>https://dr3wh4k.github.io/blog/have-i-been-pwned-correo-en-brecha/</link>
+      <guid>https://dr3wh4k.github.io/blog/have-i-been-pwned-correo-en-brecha/</guid>
+      <description>La herramienta de Troy Hunt permite consultar si un correo figura en brechas conocidas y ver qué datos incluía cada incidente.</description>
+      <category>Herramientas</category>
+    </item>
+    <item>
+      <title>Wireshark antes se llamaba Ethereal</title>
+      <link>https://dr3wh4k.github.io/blog/wireshark-ethereal-una-conversacion/</link>
+      <guid>https://dr3wh4k.github.io/blog/wireshark-ethereal-una-conversacion/</guid>
+      <description>La historia del analizador de red que empezó como Ethereal en 1998 y llegó a su versión 1.0 con otro nombre diez años después.</description>
+      <category>Herramientas</category>
+    </item>
+    <item>
+      <title>ILOVEYOU y el peligro de un correo que parece familiar</title>
+      <link>https://dr3wh4k.github.io/blog/iloveyou-correo-ano-2000/</link>
+      <guid>https://dr3wh4k.github.io/blog/iloveyou-correo-ano-2000/</guid>
+      <description>Un supuesto mensaje de amor recorrió agendas de contactos de todo el mundo. El remitente conocido era parte de su alcance.</description>
+      <category>Incidentes</category>
+    </item>
+    <item>
+      <title>La noche en que el gusano Morris saturó Internet</title>
+      <link>https://dr3wh4k.github.io/blog/gusano-morris-internet-1988/</link>
+      <guid>https://dr3wh4k.github.io/blog/gusano-morris-internet-1988/</guid>
+      <description>En 1988, un programa que se copiaba entre equipos dejó saturada buena parte de la Internet de la época.</description>
+      <category>Incidentes</category>
+    </item>
   </channel>
 </rss>
