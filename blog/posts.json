@@ -1002,7 +1002,14 @@
         "label": "Anuncio de Wireshark 1.0",
         "url": "https://www.wireshark.org/news/20080331.html"
       }
-    ]
+    ],
+    "cover": {
+      "file": "wireshark-laboratorio.webp",
+      "width": 1000,
+      "height": 667,
+      "alt": "Un cable Ethernet rojo junto a un conmutador de red y un cuaderno",
+      "caption": "Ilustración editorial de un pequeño laboratorio de redes."
+    }
   },
   {
     "slug": "iloveyou-correo-ano-2000",
@@ -1071,6 +1078,13 @@
         "label": "Cronología del gusano Morris, FBI",
         "url": "https://www.fbi.gov/history/cases-and-criminals/morris-worm"
       }
-    ]
+    ],
+    "cover": {
+      "file": "morris-1988.webp",
+      "width": 1000,
+      "height": 563,
+      "alt": "Monitores de tubo y papel continuo en un aula informática de los años ochenta",
+      "caption": "Recreación editorial de un laboratorio universitario de finales de los ochenta."
+    }
   }
 ]
