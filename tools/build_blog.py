@@ -87,26 +87,6 @@ def social_links():
             f'<a href="{LINKEDIN}">LinkedIn</a><a href="{TRYHACKME}">TryHackMe</a></div>')
 
 
-def featured_articles(posts):
-    featured_slugs = {"gusano-morris-internet-1988", "wireshark-ethereal-una-conversacion"}
-    cards = []
-    for post in posts:
-        if post["slug"] not in featured_slugs or not post.get("cover"):
-            continue
-        cover = post["cover"]
-        cards.append(f"""<li><a href="{post_url(post)}">
-          <img src="{BASE}imagenes/{escape(cover["file"])}" width="{cover["width"]}" height="{cover["height"]}"
-               alt="" loading="lazy" decoding="async">
-          <span>{escape(post["title"])}</span>
-        </a></li>""")
-    if not cards:
-        return ""
-    return f"""<section class="featured" aria-labelledby="destacadas">
-        <h2 id="destacadas">Lecturas destacadas</h2>
-        <ul>{"".join(cards)}</ul>
-      </section>"""
-
-
 def home(posts):
     categories = list(dict.fromkeys(post["category"] for post in posts))
     years = sorted({date.fromisoformat(post["date"]).year for post in posts}, reverse=True)
@@ -126,10 +106,7 @@ def home(posts):
       <header class="index-heading">
         <h1 id="publicaciones">{NAME}</h1>
         <p>Writeups de CTF, proyectos, herramientas e historias de ciberseguridad.</p>
-        <img class="index-hero" src="{BASE}imagenes/mesa-del-cuaderno.webp" width="1440" height="720"
-             alt="" fetchpriority="high" decoding="async">
       </header>
-      {featured_articles(posts)}
       <section class="filters" aria-label="Buscar y filtrar publicaciones" hidden>
         <div class="filter-fields">
           <label for="buscar" class="sr-only">Buscar publicaciones</label>
