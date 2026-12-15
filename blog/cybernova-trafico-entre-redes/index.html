@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>CyberNova y el tráfico que debe cruzar cada red · Cuaderno de sistemas</title>
+  <meta name="description" content="En el diseño de una empresa de cuatro sedes, la parte interesante empezó al decidir qué comunicaciones debían cruzar cada segmento.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="CyberNova y el tráfico que debe cruzar cada red">
+  <meta property="og:description" content="En el diseño de una empresa de cuatro sedes, la parte interesante empezó al decidir qué comunicaciones debían cruzar cada segmento.">
+  <meta property="og:url" content="https://dr3wh4k.github.io/blog/cybernova-trafico-entre-redes/">
+  <meta property="og:site_name" content="Cuaderno de sistemas">
+  <link rel="canonical" href="https://dr3wh4k.github.io/blog/cybernova-trafico-entre-redes/">
+  <link rel="icon" href="/favicon.png">
+  <link rel="alternate" type="application/rss+xml" title="Cuaderno de sistemas" href="/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="/"><img class="avatar" src="/favicon.png" alt="" width="32" height="32">dr3wh4k.github.io</a>
+      <nav aria-label="Navegación del blog"><a href="/">posts</a>
+<a href="/blog/sobre-mi/">sobre mí</a>
+<a href="/blog/feed.xml">rss</a></nav>
+    </div>
+  </header>
+  <main id="contenido" class="wrap">
+    <article class="reading">
+      <a class="back" href="/">Todas las publicaciones</a>
+      <header>
+        <div class="meta"><span class="date-label">Fecha del diseño</span><time datetime="2026-10-26">26 oct 2026</time><span class="category">Redes</span></div>
+        <h1 class="page-title">CyberNova y el tráfico que debe cruzar cada red</h1>
+        <p class="lead">En el diseño de una empresa de cuatro sedes, la parte interesante empezó al decidir qué comunicaciones debían cruzar cada segmento.</p>
+      </header>
+      <div class="prose"><h2>Del organigrama al mapa de redes</h2><p>CyberNova es una empresa ficticia del proyecto intermodular. El diseño reparte la infraestructura entre cuatro sedes y contempla una DMZ para los servicios públicos. En la red interna separa áreas como administración, comercial, producción y soporte.</p><h2>El diagrama se convierte en una lista de pruebas</h2><p>Para revisar ese diseño empezaría por el portal de clientes. Los visitantes necesitan llegar al portal y el equipo que lo mantiene necesita administrar el servicio. Cada flujo tiene un origen y un destino distintos, y el cortafuegos puede aplicar una política diferente a cada uno.</p><h2>La misma regla en las cuatro sedes</h2><p>Una topología repetida facilita comparar configuraciones. Si una sede termina con una excepción, documentaría qué función la necesita y cómo comprobarla. Así queda claro si un cambio posterior corrige una desviación o rompe una función prevista.</p><h2>Referencias</h2><ul><li><a href="https://github.com/dr3wh4k/Proyecto-Intermodular">Diseño de CyberNova en GitHub</a></li><li><a href="https://github.com/dr3wh4k/Proyecto-Intermodular/commit/2f59fde9e22742d265c7f3aa18ec01d90e672771">Cambio en el diseño de red del 26 de octubre</a></li></ul></div>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-content">
+      <span>Andreu Sánchez Ferre</span>
+      <a href="/blog/feed.xml">Suscribirse por RSS</a>
+    </div>
+  </footer>
+</body>
+</html>

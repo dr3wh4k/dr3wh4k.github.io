@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Fool’s Mate y la regla que solo conocía el navegador · Cuaderno de sistemas</title>
+  <meta name="description" content="Un tablero de ajedrez me dejó una pregunta que sirve para cualquier aplicación web. ¿Quién aplica las reglas, la interfaz o el servidor?">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fool’s Mate y la regla que solo conocía el navegador">
+  <meta property="og:description" content="Un tablero de ajedrez me dejó una pregunta que sirve para cualquier aplicación web. ¿Quién aplica las reglas, la interfaz o el servidor?">
+  <meta property="og:url" content="https://dr3wh4k.github.io/blog/fools-mate-reglas-del-servidor/">
+  <meta property="og:site_name" content="Cuaderno de sistemas">
+  <link rel="canonical" href="https://dr3wh4k.github.io/blog/fools-mate-reglas-del-servidor/">
+  <link rel="icon" href="/favicon.png">
+  <link rel="alternate" type="application/rss+xml" title="Cuaderno de sistemas" href="/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="/"><img class="avatar" src="/favicon.png" alt="" width="32" height="32">dr3wh4k.github.io</a>
+      <nav aria-label="Navegación del blog"><a href="/">posts</a>
+<a href="/blog/sobre-mi/">sobre mí</a>
+<a href="/blog/feed.xml">rss</a></nav>
+    </div>
+  </header>
+  <main id="contenido" class="wrap">
+    <article class="reading">
+      <a class="back" href="/">Todas las publicaciones</a>
+      <header>
+        <div class="meta"><span class="date-label">Fecha del writeup</span><time datetime="2026-09-19">19 sept 2026</time><span class="category">CTF</span></div>
+        <h1 class="page-title">Fool’s Mate y la regla que solo conocía el navegador</h1>
+        <p class="lead">Un tablero de ajedrez me dejó una pregunta que sirve para cualquier aplicación web. ¿Quién aplica las reglas, la interfaz o el servidor?</p>
+      </header>
+      <div class="prose"><h2>Una jugada rechazada en pantalla</h2><p>Fool’s Mate presenta un tablero en el navegador. Mi writeup documenta una diferencia entre la decisión que mostraba la interfaz y la que aplicaba el servidor. La jugada cumplía la sintaxis esperada, pero incumplía una regla particular del reto.</p><h2>El servidor decide qué jugadas forman parte de la partida</h2><p>Si el navegador recibe una regla para avisar antes al jugador, el servidor puede aplicar esa misma regla al procesar el turno. Ahí es donde puede comprobar el estado de la partida, a quién le toca mover y si la operación está permitida.</p><h2>Dos partidas de prueba</h2><p>En un juego propio guardaría un estado inicial reproducible, verificaría una jugada válida y comprobaría que una jugada prohibida deja el tablero y el turno tal como estaban. Revisaría el resultado almacenado además del mensaje que recibe el jugador.</p><p class="evidence-note">La versión completa del writeup se añadió al repositorio de CTF el 19 de septiembre de 2026.</p></div>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-content">
+      <span>Andreu Sánchez Ferre</span>
+      <a href="/blog/feed.xml">Suscribirse por RSS</a>
+    </div>
+  </footer>
+</body>
+</html>

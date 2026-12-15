@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>ThinkLab y el diagnóstico de un DNS que dejó de responder · Cuaderno de sistemas</title>
+  <meta name="description" content="La guía de incidencias del laboratorio empieza por averiguar a quién afecta el fallo y qué sigue funcionando.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ThinkLab y el diagnóstico de un DNS que dejó de responder">
+  <meta property="og:description" content="La guía de incidencias del laboratorio empieza por averiguar a quién afecta el fallo y qué sigue funcionando.">
+  <meta property="og:url" content="https://dr3wh4k.github.io/blog/thinklab-cuando-falla-el-dns/">
+  <meta property="og:site_name" content="Cuaderno de sistemas">
+  <link rel="canonical" href="https://dr3wh4k.github.io/blog/thinklab-cuando-falla-el-dns/">
+  <link rel="icon" href="/favicon.png">
+  <link rel="alternate" type="application/rss+xml" title="Cuaderno de sistemas" href="/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="/"><img class="avatar" src="/favicon.png" alt="" width="32" height="32">dr3wh4k.github.io</a>
+      <nav aria-label="Navegación del blog"><a href="/">posts</a>
+<a href="/blog/sobre-mi/">sobre mí</a>
+<a href="/blog/feed.xml">rss</a></nav>
+    </div>
+  </header>
+  <main id="contenido" class="wrap">
+    <article class="reading">
+      <a class="back" href="/">Todas las publicaciones</a>
+      <header>
+        <div class="meta"><span class="date-label">Fecha de la guía</span><time datetime="2026-11-23">23 nov 2026</time><span class="category">Redes</span></div>
+        <h1 class="page-title">ThinkLab y el diagnóstico de un DNS que dejó de responder</h1>
+        <p class="lead">La guía de incidencias del laboratorio empieza por averiguar a quién afecta el fallo y qué sigue funcionando.</p>
+      </header>
+      <div class="prose"><h2>El mismo mensaje puede venir de sitios distintos</h2><p>En ThinkLab, el laboratorio de grupo, documentamos cómo partir de un síntoma en vez de empezar por una máquina concreta. Si un único cliente falla, comparo su configuración con la de otro que funciona. Si falla todo un segmento, sigo la pista a los componentes compartidos.</p><h2>Acotar desde el cliente</h2><p>La guía propone revisar el enlace, la dirección asignada, la puerta de enlace y la resolución de nombres. Un cliente que puede comunicarse con otros sistemas por dirección, pero falla al resolver nombres, da una pista concreta sobre la capa que conviene investigar.</p><h2>Dejar la incidencia lista para el siguiente turno</h2><p>Registro la hora, la hipótesis, la comprobación que la respalda y el resultado del cambio. Para cerrar la incidencia, repito la operación original desde un cliente afectado y guardo la evidencia en el mismo registro.</p><h2>Referencias</h2><ul><li><a href="https://github.com/dr3wh4k/Proyecto_ISO/blob/main/xuletes/metode-incidencia.md">Método de incidencias de ThinkLab</a></li></ul></div>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-content">
+      <span>Andreu Sánchez Ferre</span>
+      <a href="/blog/feed.xml">Suscribirse por RSS</a>
+    </div>
+  </footer>
+</body>
+</html>

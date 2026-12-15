@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>OSINT: del hallazgo a la prioridad · Cuaderno de sistemas</title>
+  <meta name="description" content="Un caso simulado de OSINT Exposure Score en el que una puntuación baja convive con una actuación prioritaria.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="OSINT: del hallazgo a la prioridad">
+  <meta property="og:description" content="Un caso simulado de OSINT Exposure Score en el que una puntuación baja convive con una actuación prioritaria.">
+  <meta property="og:url" content="https://dr3wh4k.github.io/blog/osint-del-hallazgo-a-la-prioridad/">
+  <meta property="og:site_name" content="Cuaderno de sistemas">
+  <link rel="canonical" href="https://dr3wh4k.github.io/blog/osint-del-hallazgo-a-la-prioridad/">
+  <link rel="icon" href="/favicon.png">
+  <link rel="alternate" type="application/rss+xml" title="Cuaderno de sistemas" href="/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="/"><img class="avatar" src="/favicon.png" alt="" width="32" height="32">dr3wh4k.github.io</a>
+      <nav aria-label="Navegación del blog"><a href="/">posts</a>
+<a href="/blog/sobre-mi/">sobre mí</a>
+<a href="/blog/feed.xml">rss</a></nav>
+    </div>
+  </header>
+  <main id="contenido" class="wrap">
+    <article class="reading">
+      <a class="back" href="/">Todas las publicaciones</a>
+      <header>
+        <div class="meta"><span class="date-label">Fecha del escenario simulado</span><time datetime="2026-12-10">10 dic 2026</time><span class="category">OSINT</span></div>
+        <h1 class="page-title">OSINT: del hallazgo a la prioridad</h1>
+        <p class="lead">Un caso simulado de OSINT Exposure Score en el que una puntuación baja convive con una actuación prioritaria.</p>
+      </header>
+      <figure class="cover cover-logo">
+        <img src="/blog/imagenes/osint-exposure-score.webp" width="512" height="512"
+             alt="Logotipo de OSINT Exposure Score con un radar y barras de exposición" decoding="async">
+        <figcaption>Logotipo de OSINT Exposure Score, del repositorio del proyecto.</figcaption>
+      </figure>
+      <div class="prose"><h2>Una exposición que sí cambia el orden de trabajo</h2><p>El caso de estudio de Observatorio Nébula usa una cuenta de servicio ficticia para plantear una duda sencilla: ¿qué merece atención primero cuando un informe reúne señales de distinta calidad? En el escenario, la cuenta sigue activa, puede escribir en el repositorio de informes y la última rotación registrada es anterior al incidente simulado.</p><p>Dos proveedores devuelven referencias al mismo incidente. El informe agrupa ambas en un único hallazgo y conserva las dos referencias. La combinación de evidencia y acceso vigente justifica revisar la cuenta antes que una coincidencia aislada.</p><h2>Una puntuación más baja y la misma prioridad</h2><p>Tras verificar que una coincidencia de GitHub correspondía a una plantilla, la puntuación baja de 21/100 a 17/100. El hallazgo principal sigue siendo prioritario porque retirar un falso positivo no cambia los permisos de la cuenta.</p><p>La revisión automatizada cubre cinco de seis fuentes. Hunter.io quedó fuera del ejercicio, así que el informe deja esa parte abierta. Para cerrar la acción, el caso exige comprobar la revocación de la credencial anterior, verificar el funcionamiento de la integración y documentar la revisión de accesos.</p><h2>Referencias</h2><ul><li><a href="https://github.com/dr3wh4k/OSINT-Exposure-Score/blob/main/docs/caso-de-estudio.md">Caso de estudio sintético en el repositorio</a></li></ul></div>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-content">
+      <span>Andreu Sánchez Ferre</span>
+      <a href="/blog/feed.xml">Suscribirse por RSS</a>
+    </div>
+  </footer>
+</body>
+</html>

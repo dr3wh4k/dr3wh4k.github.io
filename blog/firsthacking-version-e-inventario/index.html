@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>FirstHacking y la versión que merece una segunda comprobación · Cuaderno de sistemas</title>
+  <meta name="description" content="Qué me enseñó un servicio FTP de DockerLabs sobre la diferencia entre reconocer una versión y confirmar qué paquete está instalado.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="FirstHacking y la versión que merece una segunda comprobación">
+  <meta property="og:description" content="Qué me enseñó un servicio FTP de DockerLabs sobre la diferencia entre reconocer una versión y confirmar qué paquete está instalado.">
+  <meta property="og:url" content="https://dr3wh4k.github.io/blog/firsthacking-version-e-inventario/">
+  <meta property="og:site_name" content="Cuaderno de sistemas">
+  <link rel="canonical" href="https://dr3wh4k.github.io/blog/firsthacking-version-e-inventario/">
+  <link rel="icon" href="/favicon.png">
+  <link rel="alternate" type="application/rss+xml" title="Cuaderno de sistemas" href="/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="/"><img class="avatar" src="/favicon.png" alt="" width="32" height="32">dr3wh4k.github.io</a>
+      <nav aria-label="Navegación del blog"><a href="/">posts</a>
+<a href="/blog/sobre-mi/">sobre mí</a>
+<a href="/blog/feed.xml">rss</a></nav>
+    </div>
+  </header>
+  <main id="contenido" class="wrap">
+    <article class="reading">
+      <a class="back" href="/">Todas las publicaciones</a>
+      <header>
+        <div class="meta"><span class="date-label">Fecha del writeup</span><time datetime="2026-09-28">28 sept 2026</time><span class="category">CTF</span></div>
+        <h1 class="page-title">FirstHacking y la versión que merece una segunda comprobación</h1>
+        <p class="lead">Qué me enseñó un servicio FTP de DockerLabs sobre la diferencia entre reconocer una versión y confirmar qué paquete está instalado.</p>
+      </header>
+      <div class="prose"><h2>El nombre de un servicio es el principio de la revisión</h2><p>En FirstHacking, un laboratorio de DockerLabs, la versión histórica que presentaba el servicio FTP orientaba el ejercicio. En una revisión defensiva la trataría como un indicio hasta poder contrastarla con el inventario del equipo.</p><h2>Cruzar lo observado con lo instalado</h2><p>Registraría el nombre que anuncia el servicio, el paquete que consta en el sistema y el origen de la imagen o del paquete. Un banner puede estar personalizado y una distribución puede aplicar un parche sin cambiar la versión principal que muestra el software.</p><h2>Cerrar el hallazgo desde el inventario</h2><p>La revisión acaba cuando puedo justificar por qué el servicio sigue activo y qué versión mantiene el equipo. Si el servicio se retira, comprobaría su ausencia desde la red de administración y actualizaría el inventario con la evidencia del cambio.</p><h2>Referencias</h2><ul><li><a href="https://dockerlabs.es/">Plataforma DockerLabs</a></li></ul><p class="evidence-note">El writeup de DockerLabs FirstHacking se añadió al repositorio el 28 de septiembre de 2026.</p></div>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-content">
+      <span>Andreu Sánchez Ferre</span>
+      <a href="/blog/feed.xml">Suscribirse por RSS</a>
+    </div>
+  </footer>
+</body>
+</html>

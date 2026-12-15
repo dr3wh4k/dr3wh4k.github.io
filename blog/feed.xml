@@ -7,20 +7,102 @@
     <language>es</language>
     <atom:link href="https://dr3wh4k.github.io/blog/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Poner a prueba un RAID antes de necesitarlo</title>
-      <link>https://dr3wh4k.github.io/blog/poner-a-prueba-un-raid/</link>
-      <guid>https://dr3wh4k.github.io/blog/poner-a-prueba-un-raid/</guid>
-      <description>Un RAID 1 puede seguir atendiendo peticiones con un disco menos. La prueba consiste en enterarse del fallo, comprobar la reconstrucción y verificar que vuelve a estar sano.</description>
-      <category>Sistemas</category>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Cómo leer un informe de exposición</title>
+      <title>Qué significa un 73/100 en OSINT Exposure Score</title>
       <link>https://dr3wh4k.github.io/blog/leer-un-informe-de-exposicion/</link>
       <guid>https://dr3wh4k.github.io/blog/leer-un-informe-de-exposicion/</guid>
-      <description>Qué aprendí al separar hallazgos, cobertura y confianza en OSINT Exposure Score.</description>
+      <description>La demo de mi herramienta devuelve 73/100. Para interpretarlo hay que mirar los hallazgos, las fuentes que respondieron y la evidencia que conserva el informe.</description>
       <category>OSINT</category>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>OSINT: del hallazgo a la prioridad</title>
+      <link>https://dr3wh4k.github.io/blog/osint-del-hallazgo-a-la-prioridad/</link>
+      <guid>https://dr3wh4k.github.io/blog/osint-del-hallazgo-a-la-prioridad/</guid>
+      <description>Un caso simulado de OSINT Exposure Score en el que una puntuación baja convive con una actuación prioritaria.</description>
+      <category>OSINT</category>
+    </item>
+    <item>
+      <title>Amplié un volumen LVM y recuperé una carpeta borrada</title>
+      <link>https://dr3wh4k.github.io/blog/lvm-ampliar-y-restaurar/</link>
+      <guid>https://dr3wh4k.github.io/blog/lvm-ampliar-y-restaurar/</guid>
+      <description>En Operación Servidor Blindado, el volumen de proyectos pasó de 770 MiB a 2,8 GiB y conservó el montaje. Después comprobé una restauración con SHA-256.</description>
+      <category>Sistemas</category>
+    </item>
+    <item>
+      <title>Dos contraseñas y un volumen cifrado con LUKS2</title>
+      <link>https://dr3wh4k.github.io/blog/luks2-dos-vias-de-acceso/</link>
+      <guid>https://dr3wh4k.github.io/blog/luks2-dos-vias-de-acceso/</guid>
+      <description>Probé dos ranuras de claves y comprobé el montaje tras reiniciar. La recuperación de la cabecera quedó documentada por separado.</description>
+      <category>Sistemas</category>
+    </item>
+    <item>
+      <title>Qué vi en Debian cuando falló un disco del RAID</title>
+      <link>https://dr3wh4k.github.io/blog/poner-a-prueba-un-raid/</link>
+      <guid>https://dr3wh4k.github.io/blog/poner-a-prueba-un-raid/</guid>
+      <description>Un espejo de Debian, un disco de reserva y tres lecturas de /proc/mdstat para verificar el fallo y la recuperación.</description>
+      <category>Sistemas</category>
+    </item>
+    <item>
+      <title>La prueba que faltaba en mi comparativa de TrueNAS</title>
+      <link>https://dr3wh4k.github.io/blog/truenas-stripe-mirror-raidz1/</link>
+      <guid>https://dr3wh4k.github.io/blog/truenas-stripe-mirror-raidz1/</guid>
+      <description>Corregí una tabla que atribuía al stripe el comportamiento de un espejo. A partir de ahí, separé el resultado esperado de la evidencia de la prueba.</description>
+      <category>Sistemas</category>
+    </item>
+    <item>
+      <title>ThinkLab y el diagnóstico de un DNS que dejó de responder</title>
+      <link>https://dr3wh4k.github.io/blog/thinklab-cuando-falla-el-dns/</link>
+      <guid>https://dr3wh4k.github.io/blog/thinklab-cuando-falla-el-dns/</guid>
+      <description>La guía de incidencias del laboratorio empieza por averiguar a quién afecta el fallo y qué sigue funcionando.</description>
+      <category>Redes</category>
+    </item>
+    <item>
+      <title>Qué levantar primero cuando cae el laboratorio</title>
+      <link>https://dr3wh4k.github.io/blog/thinklab-orden-de-recuperacion/</link>
+      <guid>https://dr3wh4k.github.io/blog/thinklab-orden-de-recuperacion/</guid>
+      <description>El plan de contingencia de ThinkLab ordena la recuperación por dependencias, desde las comunicaciones hasta los clientes.</description>
+      <category>Sistemas</category>
+    </item>
+    <item>
+      <title>HawkScan: un inventario que se puede comparar</title>
+      <link>https://dr3wh4k.github.io/blog/hawkscan-un-inventario-que-se-puede-comparar/</link>
+      <guid>https://dr3wh4k.github.io/blog/hawkscan-un-inventario-que-se-puede-comparar/</guid>
+      <description>El diseño de una herramienta en Python para registrar servicios observados en un laboratorio autorizado y revisar los cambios del inventario.</description>
+      <category>Desarrollo</category>
+    </item>
+    <item>
+      <title>CyberNova y el tráfico que debe cruzar cada red</title>
+      <link>https://dr3wh4k.github.io/blog/cybernova-trafico-entre-redes/</link>
+      <guid>https://dr3wh4k.github.io/blog/cybernova-trafico-entre-redes/</guid>
+      <description>En el diseño de una empresa de cuatro sedes, la parte interesante empezó al decidir qué comunicaciones debían cruzar cada segmento.</description>
+      <category>Redes</category>
+    </item>
+    <item>
+      <title>Mi primer README en ASIX</title>
+      <link>https://dr3wh4k.github.io/blog/primer-repositorio-asix/</link>
+      <guid>https://dr3wh4k.github.io/blog/primer-repositorio-asix/</guid>
+      <description>Cómo empecé a usar Git y Markdown para que otra persona pudiera retomar una práctica de Linux desde el repositorio.</description>
+      <category>Desarrollo</category>
+    </item>
+    <item>
+      <title>FirstHacking y la versión que merece una segunda comprobación</title>
+      <link>https://dr3wh4k.github.io/blog/firsthacking-version-e-inventario/</link>
+      <guid>https://dr3wh4k.github.io/blog/firsthacking-version-e-inventario/</guid>
+      <description>Qué me enseñó un servicio FTP de DockerLabs sobre la diferencia entre reconocer una versión y confirmar qué paquete está instalado.</description>
+      <category>CTF</category>
+    </item>
+    <item>
+      <title>Phishing: cómo documentar una investigación</title>
+      <link>https://dr3wh4k.github.io/blog/phishing-como-documentar-una-investigacion/</link>
+      <guid>https://dr3wh4k.github.io/blog/phishing-como-documentar-una-investigacion/</guid>
+      <description>Una lectura defensiva de mi investigación sobre una página sospechosa, centrada en evidencias, fechas y límites de atribución.</description>
+      <category>OSINT</category>
+    </item>
+    <item>
+      <title>Fool’s Mate y la regla que solo conocía el navegador</title>
+      <link>https://dr3wh4k.github.io/blog/fools-mate-reglas-del-servidor/</link>
+      <guid>https://dr3wh4k.github.io/blog/fools-mate-reglas-del-servidor/</guid>
+      <description>Un tablero de ajedrez me dejó una pregunta que sirve para cualquier aplicación web. ¿Quién aplica las reglas, la interfaz o el servidor?</description>
+      <category>CTF</category>
     </item>
     <item>
       <title>Lo que un hash no te dice</title>
@@ -28,15 +110,20 @@
       <guid>https://dr3wh4k.github.io/blog/lo-que-un-hash-no-te-dice/</guid>
       <description>Notas de Hash Toolkit sobre las pistas que ofrece el formato de un hash y por qué las contraseñas requieren un tratamiento propio.</description>
       <category>Desarrollo</category>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>De un CTF a una nota defensiva</title>
+      <title>CAP: qué cuenta una captura de red</title>
+      <link>https://dr3wh4k.github.io/blog/cap-que-cuenta-una-captura-de-red/</link>
+      <guid>https://dr3wh4k.github.io/blog/cap-que-cuenta-una-captura-de-red/</guid>
+      <description>A partir de un reto de Hack The Box, una reflexión sobre lo que registra una captura y cómo manejarla en un análisis defensivo.</description>
+      <category>CTF</category>
+    </item>
+    <item>
+      <title>Pickle Rick y los datos que la web ya envió</title>
       <link>https://dr3wh4k.github.io/blog/de-un-ctf-a-una-nota-defensiva/</link>
       <guid>https://dr3wh4k.github.io/blog/de-un-ctf-a-una-nota-defensiva/</guid>
-      <description>Cómo convertir una práctica de laboratorio en preguntas que sirvan para revisar una aplicación propia.</description>
+      <description>Volví a mi primer writeup de TryHackMe para fijarme en qué información cruza el límite entre el servidor y el navegador.</description>
       <category>CTF</category>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
     </item>
   </channel>
 </rss>

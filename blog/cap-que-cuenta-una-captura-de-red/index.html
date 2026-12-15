@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>CAP: qué cuenta una captura de red · Cuaderno de sistemas</title>
+  <meta name="description" content="A partir de un reto de Hack The Box, una reflexión sobre lo que registra una captura y cómo manejarla en un análisis defensivo.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="CAP: qué cuenta una captura de red">
+  <meta property="og:description" content="A partir de un reto de Hack The Box, una reflexión sobre lo que registra una captura y cómo manejarla en un análisis defensivo.">
+  <meta property="og:url" content="https://dr3wh4k.github.io/blog/cap-que-cuenta-una-captura-de-red/">
+  <meta property="og:site_name" content="Cuaderno de sistemas">
+  <link rel="canonical" href="https://dr3wh4k.github.io/blog/cap-que-cuenta-una-captura-de-red/">
+  <link rel="icon" href="/favicon.png">
+  <link rel="alternate" type="application/rss+xml" title="Cuaderno de sistemas" href="/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="/"><img class="avatar" src="/favicon.png" alt="" width="32" height="32">dr3wh4k.github.io</a>
+      <nav aria-label="Navegación del blog"><a href="/">posts</a>
+<a href="/blog/sobre-mi/">sobre mí</a>
+<a href="/blog/feed.xml">rss</a></nav>
+    </div>
+  </header>
+  <main id="contenido" class="wrap">
+    <article class="reading">
+      <a class="back" href="/">Todas las publicaciones</a>
+      <header>
+        <div class="meta"><span class="date-label">Fecha del writeup</span><time datetime="2026-05-30">30 may 2026</time><span class="category">CTF</span></div>
+        <h1 class="page-title">CAP: qué cuenta una captura de red</h1>
+        <p class="lead">A partir de un reto de Hack The Box, una reflexión sobre lo que registra una captura y cómo manejarla en un análisis defensivo.</p>
+      </header>
+      <figure class="cover">
+        <img src="/blog/imagenes/cap-trafico-red.webp" width="1200" height="800"
+             alt="Cable Ethernet desconectado junto a un cuaderno y una pantalla desenfocada" decoding="async">
+        <figcaption>Ilustración editorial sobre el análisis de tráfico.</figcaption>
+      </figure>
+      <div class="prose"><h2>Una captura siempre tiene un punto de vista</h2><p>CAP forma parte de mi colección de writeups de Hack The Box. La lección que me interesa conservar es que una captura de tráfico registra lo que se observó en una interfaz y durante un intervalo determinados. Para interpretarla, hay que saber dónde se tomó y qué partes del recorrido quedan fuera.</p><p>Conviene anotar los límites antes de extraer conclusiones. Un flujo que aparece permite estudiar esa comunicación concreta. La ausencia de un flujo deja abiertas varias posibilidades, entre ellas que no pasara por la interfaz observada.</p><h2>Compartir evidencia sin exponer datos innecesarios</h2><p>Una captura puede contener identificadores, direcciones internas o datos de aplicación. En un informe defensivo es preferible incluir solo los fragmentos necesarios para explicar la observación y limitar quién puede acceder al archivo original.</p><p>La fecha, el alcance y las anotaciones del análisis suelen ser más útiles para el lector que una sucesión de pantallazos sin contexto. Eso permite distinguir qué información se vio y qué quedaría por comprobar.</p><h2>Referencias</h2><ul><li><a href="https://app.hackthebox.com/machines/Cap">Máquina CAP en Hack The Box</a></li></ul><p class="evidence-note">El writeup original figura en el historial del repositorio desde el 30 de mayo de 2026.</p></div>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-content">
+      <span>Andreu Sánchez Ferre</span>
+      <a href="/blog/feed.xml">Suscribirse por RSS</a>
+    </div>
+  </footer>
+</body>
+</html>
