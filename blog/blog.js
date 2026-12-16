@@ -8,6 +8,12 @@ if (filters) {
     const empty = document.querySelector("#no-posts");
     let category = "";
 
+    function markCategory() {
+        for (const button of buttons) {
+            button.setAttribute("aria-pressed", String(button.dataset.category === category));
+        }
+    }
+
     function normalize(text) {
         return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
     }
@@ -27,15 +33,42 @@ if (filters) {
         status.textContent = visible === 1 ? "1 publicación" : `${visible} publicaciones`;
     }
 
+    function restoreFilters() {
+        const params = new URLSearchParams(window.location.search);
+        search.value = params.get("q") || "";
+        const requestedYear = params.get("year");
+        year.value = [...year.options].some(option => option.value === requestedYear) ? requestedYear : "";
+        const requestedCategory = params.get("topic");
+        category = buttons.some(button => button.dataset.category === requestedCategory) ? requestedCategory : "";
+        markCategory();
+        update();
+    }
+
+    function updateAndShare() {
+        update();
+        const url = new URL(window.location.href);
+        for (const [key, value] of [["q", search.value.trim()], ["year", year.value], ["topic", category]]) {
+            if (value) {
+                url.searchParams.set(key, value);
+            } else {
+                url.searchParams.delete(key);
+            }
+        }
+        if (url.href !== window.location.href) {
+            window.history.replaceState(window.history.state, "", url);
+        }
+    }
+
     filters.hidden = false;
-    search.addEventListener("input", update);
-    year.addEventListener("change", update);
+    search.addEventListener("input", updateAndShare);
+    year.addEventListener("change", updateAndShare);
     for (const button of buttons) {
         button.addEventListener("click", () => {
             category = button.dataset.category;
-            for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
-            update();
+            markCategory();
+            updateAndShare();
         });
     }
-    update();
+    window.addEventListener("popstate", restoreFilters);
+    restoreFilters();
 }
